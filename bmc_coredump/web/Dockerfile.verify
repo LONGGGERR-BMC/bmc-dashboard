@@ -1,0 +1,9 @@
+ARG UBUNTU
+FROM ubuntu:${UBUNTU}
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3 openssl openssh-client
+WORKDIR /opt/dashboard
+COPY . .
+RUN chmod -R a+rX /opt/dashboard
+USER 65534:65534
+ENV HOME=/tmp/test
+CMD ["bash","-ec","mkdir -p $HOME; ./dashboard prepare; python3 -IB smoke.py"]

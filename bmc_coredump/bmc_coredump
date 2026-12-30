@@ -1,0 +1,325 @@
+#!/usr/bin/env python3
+"""Passive Linux core collection over OpenSSH."""
+import argparse
+from symbols import match
+from rebuild import rebuild
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import shutil
+import struct
+import subprocess
+import sys
+import tarfile
+import tempfile
+
+from elftools.elf.elffile import ELFFile
+
+
+def checked(path):
+    if (not path.startswith('/') or '..' in path.split('/') or
+            any(not c.isprintable() for c in path) or path.startswith(('//', '/proc/', '/sys/', '/dev/'))):
+        raise ValueError('不支持的路径 ' + repr(path))
+    return path
+
+
+def fetch(args, remote, local):
+    name = shlex.quote(checked(remote))
+    ssh = ['ssh', '-T', '-oStrictHostKeyChecking=yes', '-oConnectTimeout=10',
+           '-oServerAliveInterval=15', '-oServerAliveCountMax=3', '--', args.host]
+
+    def stamp():
+        cmd = f"test -f {name} && stat -L -c '%s:%Y:%i' {name}"
+        return subprocess.check_output(ssh + [cmd], timeout=60).strip()
+
+    before = stamp()
+    size = int(before.split(b':')[0])
+    local.parent.mkdir(parents=True, exist_ok=True)
+    partial = local.with_name(local.name + '.partial')
+    with partial.open('xb') as out:
+        subprocess.run(ssh + ['cat ' + name], stdout=out, check=True, timeout=args.timeout)
+    if partial.stat().st_size != size or before != stamp():
+        raise ValueError('传输期间文件变化或长度不符 ' + remote)
+    modified = int(before.split(b":")[1])
+    os.utime(partial, (modified, modified))
+    partial.rename(local)
+
+
+def mappings(core, bases=None):
+    files = {}
+    entry = None
+    with core.open('rb') as stream:
+        elf = ELFFile(stream)
+        if elf['e_type'] != 'ET_CORE':
+            raise ValueError('输入不是 ELF core')
+        arch = elf['e_machine']
+        endian = '<' if elf.little_endian else '>'
+        word = 'Q' if elf.elfclass == 64 else 'I'
+        pair = struct.Struct(endian + word * 2)
+        triple = struct.Struct(endian + word * 3)
+        # NT_FILE can map the first file page again for a RELRO segment.
+        permissions = {seg['p_vaddr']: seg['p_flags'] for seg in elf.iter_segments()
+                       if seg['p_type'] == 'PT_LOAD'} if bases is not None else {}
+        for seg in elf.iter_segments():
+            if seg['p_offset'] + seg['p_filesz'] > core.stat().st_size:
+                raise ValueError('core 已截断')
+            if seg['p_type'] != 'PT_NOTE':
+                continue
+            data = seg.data()
+            pos = 0
+            while pos + 12 <= len(data):
+                n, length, kind = struct.unpack_from(endian + 'III', data, pos)
+                pos += 12
+                owner = data[pos:pos+n].rstrip(b'\0')
+                pos += (n + 3) & ~3
+                desc = data[pos:pos+length]
+                pos += (length + 3) & ~3
+                if owner != b'CORE':
+                    continue
+                if kind == 6:
+                    entry = dict(pair.iter_unpack(desc)).get(9)  # AT_ENTRY
+                if kind == 0x46494c45:  # NT_FILE
+                    count, _ = pair.unpack_from(desc)
+                    end = pair.size + count * triple.size
+                    paths = desc[end:].split(b'\0')
+                    if end > length or len(paths) < count:
+                        raise ValueError('NT_FILE 不完整')
+                    for i in range(count):
+                        lo, hi, offset = triple.unpack_from(desc, pair.size + i * triple.size)
+                        path = os.fsdecode(paths[i])
+                        files.setdefault(path, []).append((lo, hi))
+                        if bases is not None and offset == 0:
+                            bases.setdefault(path, {})[lo] = permissions.get(lo)
+    exe = next((p for p, ranges in files.items() if entry is not None
+                and any(a <= entry < b for a, b in ranges)), None)
+    return arch, exe, list(files)
+
+
+def load_bias(starts, first):
+    if len(starts) > 1:
+        # Never pick the lowest address when two instances may be loaded.
+        if not first['p_flags'] & 1 or None in starts.values():
+            return None
+        starts = {addr for addr, flags in starts.items() if flags & 1}
+    if len(starts) != 1:
+        return None
+    bias = next(iter(starts)) - first['p_vaddr']
+    return bias if bias >= 0 else None
+
+
+def analyze(folder, exe, arch, debugger, issues, verified, records, bases, companions=None):
+    out = folder / 'analysis'
+    out.mkdir()
+    native = {'x86_64': 'EM_X86_64', 'aarch64': 'EM_AARCH64', 'armv7l': 'EM_ARM', 'riscv64': 'EM_RISCV', 'ppc64le': 'EM_PPC64'}
+    gdb = debugger or shutil.which('gdb-multiarch') or (
+        shutil.which('gdb') if native.get(os.uname().machine) == arch else None)
+    if not exe or (folder / 'rootfs' / exe[1:]) not in verified:
+        issues.append('缺少主程序，请用 --exe 指定板端绝对路径')
+        return
+    if not gdb:
+        issues.append('缺少适用的 GDB，请用 --gdb 指定交叉调试器')
+        return
+    aliases = folder / 'solib'
+    aliases.mkdir()
+    for path in verified:
+        with path.open('rb') as f:
+            dynamic = ELFFile(f).get_section_by_name('.dynamic')
+            if dynamic:
+                for tag in dynamic.iter_tags('DT_SONAME'):
+                    name = tag.soname
+                    if re.fullmatch(r'[A-Za-z0-9_+-][A-Za-z0-9_.+-]*', name):
+                        alias = aliases / name
+                        if alias.exists():
+                            issues.append('重复 SONAME ' + name)
+                        else:
+                            os.link((companions or {}).get(path, path), alias)
+    commands = ['set auto-load off', 'set sysroot ' + str(folder / 'rootfs'),
+                'set debug-file-directory ' + str(folder / 'symbols'),
+                'set solib-search-path ' + str(aliases), 'file rootfs' + exe,
+                *(['symbol-file symbols/main.elf'] if (folder / 'symbols/main.elf').exists() else []),
+                'core-file core', 'info sharedlibrary',
+                'info registers', 'thread apply all bt full']
+    if any('symbol_file' in item for item in records):
+        commands = commands[:-3]
+        for item in records:
+            name = item.get('symbol_file')
+            if not name or name == 'main.elf':
+                continue
+            with (folder / 'symbols' / name).open('rb') as stream:
+                elf = ELFFile(stream)
+                first = next(seg for seg in elf.iter_segments()
+                             if seg['p_type'] == 'PT_LOAD' and seg['p_offset'] == 0)
+                bias = load_bias(bases.get(item['target'], {}), first)
+            if bias is None:
+                issues.append('无法确定库的唯一映射地址 ' + item['target'])
+                continue
+            item['load_bias'] = hex(bias)
+            commands.append('add-symbol-file symbols/%s -o %s' % (name, hex(bias)))
+        commands.extend(['info sharedlibrary', 'info registers', 'thread apply all bt full',
+                         'frame 0', 'list', 'info locals'])
+    elif (folder / 'rebuild').exists() and (folder / 'symbols/main.elf').exists():
+        commands.extend(['frame 1', 'list', 'info locals'])
+    bt = commands.index('thread apply all bt full')
+    commands.insert(bt + 1, r'echo END_THREAD_STACKS\n')
+    cmd = [gdb, '-nx', '-batch']
+    for command in commands:
+        cmd.extend(['-ex', command])
+    log = out / 'gdb.txt'
+    with log.open('wb') as f:
+        result = subprocess.run(cmd, cwd=folder, stdout=f, stderr=subprocess.STDOUT,
+                                timeout=180, env=dict(os.environ, LC_ALL='C', DEBUGINFOD_URLS=''))
+    data = log.read_text(errors='replace')
+    if result.returncode or not re.search(r'^#0\s', data, re.M):
+        issues.append('未成功获取调用栈，请检查 GDB 日志')
+    issues.extend(line for line in data.splitlines() if line.startswith('warning:'))
+
+
+def collect(args):
+    folder = Path(tempfile.mkdtemp(prefix='CoreDump_', dir='.')).resolve()
+    print(folder, flush=True)
+    core = folder / 'core'
+    offline = args.action == 'analyze'
+    if offline:
+        src = Path(args.host).resolve()
+        previous = json.loads((src / 'manifest.json').read_text())
+        shutil.copy2(src / 'core', core)
+        args.exe = args.exe or previous.get('executable')
+        args.host = previous.get('host')
+        args.core = previous.get('core')
+    else:
+        if not args.core:
+            raise ValueError('collect 需要 --core')
+        fetch(args, args.core, core)
+    bases = {}
+    arch, detected, paths = mappings(core, bases)
+    exe = checked(args.exe or detected) if args.exe or detected else None
+    issues = []
+    verified = []
+    if not paths:
+        issues.append('没有 NT_FILE，无法自动识别依赖')
+    targets = [p for p in paths if re.search(r'\.so(?:[.\d-]|$)|/ld-[^/]+$', p)]
+    if exe:
+        targets.insert(0, exe)
+    for path in dict.fromkeys(targets + args.lib):
+        try:
+            if path.endswith(' (deleted)'):
+                raise ValueError('映射文件已被移除')
+            if path.endswith('.partial'):
+                raise ValueError('保留的临时文件后缀')
+            dest = folder / 'rootfs' / checked(path)[1:]
+            if offline:
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src / 'rootfs' / path[1:], dest)
+            else:
+                fetch(args, path, dest)
+            with dest.open('rb') as f:
+                if ELFFile(f)['e_machine'] != arch:
+                    raise ValueError('ELF 架构不匹配')
+            verified.append(dest)
+        except Exception as error:
+            issues.append(f'{path} {error}')
+    records = []
+    try:
+        if args.rebuild:
+            if exe and Path(exe).name == 'busybox':
+                records = [rebuild(folder, args.rebuild, exe, verified)]
+            else:
+                from spx import rebuild_mapped
+                records = rebuild_mapped(folder, args.rebuild, exe, verified, issues)
+        else:
+            records = match(folder, verified, exe, args.project, args.allow_code_match)
+    except Exception as error:
+        issues.append(('重编失败，回退原始文件 ' if args.rebuild else '符号检索失败 ') + str(error))
+    try:
+        analyze(folder, exe, arch, args.gdb, issues, verified, records, bases)
+    except Exception as error:
+        issues.append(str(error))
+    if args.rebuild and records:
+        log = folder / 'analysis/gdb.txt'
+        text = log.read_text(errors='replace') if log.exists() else ''
+        # Frame numbers are local to a thread. Exclude GDB's initial and selected frames.
+        stacks = text.partition('END_THREAD_STACKS')[0]
+        threads = re.split(r'^Thread [0-9]+ .*:$', stacks, flags=re.M)
+        count = sum(len(re.findall(r'^#\d+ .* at .*\.(?:c|cpp|cc|h|hpp):\d+', thread, re.M))
+                    for thread in threads[1:] or threads)
+        records[0]['source_frames'] = count
+        if not count:
+            issues.append('GDB 未解析出 C 源码行号')
+    synthetic = offline and previous.get('synthetic') is True
+    meta = dict(synthetic=synthetic, host=args.host, core=args.core, arch=arch, executable=exe,
+                mappings=paths, symbols=records, issues=issues, build_id_verified=False)
+    (folder / 'manifest.json').write_text(json.dumps(meta, ensure_ascii=True, indent=2))
+    report = f'# CoreDump 分析\n\n程序 {exe}，架构 {arch}。未核对崩溃时 Build ID。\n'
+    log = folder / 'analysis/gdb.txt'
+    if synthetic:
+        report += '\n**合成 core，仅验证符号定位。信号、栈和变量不代表真实故障。**\n'
+    for item in records:
+        report += '\n- ' + ' '.join(item.get(k, '') for k in ('target', 'status', 'match', 'symbols', 'source'))
+    report += '\n'
+    if log.exists():
+        lines = log.read_text(errors='replace').splitlines()
+        # GDB prints a provisional frame before add-symbol-file resolves libraries.
+        if any('load_bias' in item for item in records):
+            boundary = next((i for i, line in enumerate(lines) if line.startswith('Thread ')), None)
+            if boundary is not None:
+                lines = [line for line in lines[:boundary] if not line.startswith('#')] + lines[boundary:]
+        if any('Backtrace stopped:' in x or ' in ?? ' in x for x in lines):
+            report += '\n调用栈不完整或存在未知帧。\n'
+        if args.rebuild and records:
+            report += '\n带源码行号的帧数 %d。优化掉的变量无法恢复。\n' % records[0]['source_frames']
+            if 'END_THREAD_STACKS' in lines:
+                selected = lines[lines.index('END_THREAD_STACKS') + 1:]
+                if selected:
+                    report += '\n## 源码与局部变量\n\n```\n' + '\n'.join(selected)[:4000] + '\n```\n'
+        summary = []
+        for line in lines:
+            if line == 'END_THREAD_STACKS':
+                break
+            if line.startswith(('Program terminated', 'Program received', 'Thread ', 'Backtrace stopped:')):
+                summary.append(line)
+            elif line.startswith('#') and any(x.startswith('Thread ') for x in summary):
+                summary.append(line)
+        report += '\n```\n' + '\n'.join(summary)[:6000] + '\n```\n'
+    report += '\n'.join('- ' + x for x in issues)
+    (folder / 'analysis/report.md').write_text(report, errors='replace')
+    with (folder / 'SHA256SUMS').open('w') as sums:
+        for path in sorted(folder.rglob('*')):
+            if path.is_file() and path.name != 'SHA256SUMS' and not path.name.endswith('.partial'):
+                digest = hashlib.sha256()
+                with path.open('rb') as f:
+                    for chunk in iter(lambda: f.read(1048576), b''):
+                        digest.update(chunk)
+                sums.write(f'{digest.hexdigest()}  {path.relative_to(folder)}\n')
+    archive = str(folder) + '.tar.gz'
+    with tarfile.open(archive, 'x:gz') as tar:
+        tar.add(folder, arcname=folder.name, filter=lambda item:
+                None if item.name.endswith('.partial') else item)
+    print(archive, report, sep='\n')
+    return 2 if issues else 0
+
+
+if __name__ == '__main__':
+    os.umask(0o077)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action', choices=['collect', 'analyze', 'build-symbols'])
+    parser.add_argument('host', help='SSH 目标、已解包采集目录或本地 ELF')
+    parser.add_argument('--core')
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument('--rebuild', type=Path, metavar='PROJECT', help='从可信工程重编 SPX 应用、库或 BusyBox 调试符号并校验')
+    selection.add_argument('--project', type=Path, action='append', default=[])
+    parser.add_argument('--allow-code-match', action='store_true')
+    parser.add_argument('--exe')
+    parser.add_argument('--lib', action='append', default=[])
+    parser.add_argument('--gdb')
+    parser.add_argument('--timeout', type=int, default=600)
+    try:
+        args = parser.parse_args()
+        if args.action == 'build-symbols':
+            from spx import build_files
+            sys.exit(build_files(args))
+        sys.exit(collect(args))
+    except Exception as exc:
+        sys.exit('收集失败 ' + str(exc))

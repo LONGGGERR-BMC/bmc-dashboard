@@ -1,0 +1,745 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BMC 诊断中心 · 完整操作图解</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:26px}body{margin:auto;max-width:1370px;font:16px/1.85 "Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#223852;background:#f5f7fa}main{margin-left:300px;padding:44px 5% 90px;background:white;overflow-wrap:anywhere}aside{position:fixed;width:300px;padding:32px 16px 40px;top:0;bottom:0;overflow:auto;background:#112643;color:#f4f8ff}aside b,aside small{display:block;padding:0 12px}aside b{font-size:21px}aside small{color:#95dacf;margin-bottom:24px}nav a{display:block;color:#e0eaf7;padding:9px 12px;text-decoration:none;border-radius:6px;font-size:14px;line-height:1.6}nav a:hover,nav a:focus{background:#25476d}h1,h2,h3{color:#112850;line-height:1.42;break-after:avoid}h1{margin-top:0;font-size:32px}h1+p{color:#54708a;font-size:14px}h2{margin-top:55px;border-top:3px solid #187e78;padding-top:22px;font-size:24px}h3{margin-top:30px;font-size:18px}blockquote{border-left:4px solid #bf7a12;background:#fff7e6;margin:20px 0;padding:1px 18px;color:#614518}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.7}td,th{padding:10px 12px;text-align:left;border:1px solid #d4e0ed;vertical-align:top}th{background:#e6eff9;color:#153969}tr:nth-child(even){background:#f6f9fc}tr,pre{break-inside:avoid}li{margin:7px 0}ol,ul{padding-left:1.6em}li::marker{color:#157a72;font-weight:bold}code{font:0.92em/1.7 Consolas,monospace;background:#eef3f8;color:#13496c;padding:2px 4px}pre{white-space:pre-wrap;padding:14px;background:#eef3f8;border-radius:6px}pre code{padding:0}a{color:#1452a0}
+@media(max-width:960px){aside{position:static;width:auto}nav{columns:2}main{margin:0}}@page{size:A4;margin:16mm 15mm}@media print{aside{display:none}main{margin:0;padding:0}body{font-size:10.5pt;line-height:1.65}table{font-size:9pt;line-height:1.5}td,th{padding:6px 9px}h2{break-before:auto;margin-top:20px;padding-top:14px}h3{margin-top:16px}p{orphans:3;widows:3}li{margin:4px 0}#p2,#p5,#p7,#p10,#p11{break-before:page;margin-top:0}h2:first-of-type{break-before:auto;margin-top:22px}h1{font-size:22pt}h3{font-size:13pt}}
+
+body{max-width:1680px}aside{width:287px;padding:24px 12px}aside small{letter-spacing:.5px;margin-bottom:20px}
+aside summary{cursor:pointer;font-size:14px;padding:9px;color:#bde4ea}nav a{font-size:13px;padding:7px 12px}
+main{margin-left:287px;padding:36px 4.4%}main a{text-decoration:none}h1{font-size:30px}.index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 27px}.index div{border-top:2px solid #1c857d;margin-top:10px}
+.index strong{display:block;margin:6px 0}.index a{display:block;font-size:14px;padding:4px;color:#253c5c}.index a:hover{background:#eff6fa}
+.index i{color:#13796e;font-style:normal;margin-right:12px;font-variant-numeric:tabular-nums}
+figure{margin:0}img{display:block;width:100%;height:auto;outline:1px solid #d2dfeb;border-radius:6px;cursor:zoom-in}figure:focus-within{outline:3px solid #12796e}
+article{padding:28px 0 16px;border-top:2px solid #1b817e;margin-top:48px}article h2{border:0;padding:0;margin:10px 0;font-size:26px}
+.tag{display:flex;justify-content:space-between;letter-spacing:1px;color:#236b79;font-size:13px;font-weight:600}
+.path{font-size:14px;color:#566b86;margin:0 0 22px}.call{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;line-height:1.68;margin:14px 0;font-size:15px}
+.call em{border-radius:50%;background:#b93814;color:#fff;font:700 15px/25px Arial;text-align:center;width:25px;height:25px}
+.call b{color:#112d53;margin-right:10px}.tip{font-size:14px;line-height:1.7;padding:12px 16px;background:#eaf6f4;color:#134e50;border-left:3px solid #18827b}
+dialog{border:0;padding:10px;max-width:99vw;max-height:98vh;overflow:auto}dialog img{width:max(1420px,94vw);cursor:zoom-out}dialog::backdrop{background:#111d31ce}dialog button{position:sticky;top:0;left:10px;padding:8px 20px;border:none;background:#122c4a;color:white;cursor:pointer}
+@media(max-width:990px){aside{position:static;width:auto}main{margin:0}nav{columns:2}}
+@page{size:A4;margin:13mm 14mm 16mm}
+@media print{aside,dialog,.back,.screen{display:none!important}body{background:white}main{margin:0;padding:0}*{-webkit-print-color-adjust:exact}article{break-before:page;break-inside:avoid;margin:0;padding-top:12px}article h2{font-size:18pt;break-before:auto;margin:5px 0}.call{font-size:10.5pt;line-height:1.62;margin:13px 0;grid-template-columns:24px 1fr;gap:7px}.call em{font-size:12px;width:21px;height:21px;line-height:21px}.tip{font-size:10pt;padding:9px 12px}.tag,.path{font-size:9pt}.index{display:block;columns:2;column-gap:23px}.index div{break-inside:avoid;margin-top:6px}.index strong{font-size:10pt;margin:2px}.index a{font-size:9pt;line-height:1.54;padding:1px 0}.index i{margin-right:6px}.intro{font-size:10pt;line-height:1.55}.intro h1{font-size:21pt;margin:0 0 6px}.intro p{margin:6px 0;font-size:10pt}.intro{break-after:page}.reference{break-before:page}}
+
+aside .guideTools{display:grid;gap:9px;margin:14px 8px}
+.guideTools a,.guideTools input{border:0;border-radius:7px;font:inherit;font-size:14px;padding:9px 12px;min-width:0}
+.guideTools a{background:#b4eee2;color:#103753;text-align:center;font-weight:bold;text-decoration:none}
+.guideTools a:hover{background:#dcfff6}
+.guideTools input{color:#162d4b;background:#f3f7fd}
+nav a[aria-current]{background:#285175;color:white}
+nav [hidden],.guideTools [hidden]{display:none}
+article,.reference h2{scroll-margin-top:18px}
+@media screen and (min-width:991px){aside{display:flex;flex-direction:column;padding-bottom:12px}nav{overflow:auto;scrollbar-width:thin}}
+@media print{.guideTools{display:none}}
+</style><aside><b>BMC 诊断中心</b><small>图解手册　/　2026.12</small><div class="guideTools"><a href="/help/manual.pdf" download>下载完整 PDF · 72 页</a><input type="search" aria-label="搜索帮助目录" placeholder="搜索功能、图号或关键词"><small hidden role="status">没有匹配项，请更换关键词</small></div><nav><a href="#index">全部图解目录</a><details open><summary>日常使用 · 工作台与设备</summary><a href="#fig01">01　选择设备，打开诊断卡片</a><a href="#fig02">02　拖动卡片并保存布局</a><a href="#fig03">03　查找和添加设备</a><a href="#fig04">04　登记单台设备</a><a href="#fig05">05　批量导入设备</a><a href="#fig06">06　只做一次临时连接检查</a><a href="#fig07">07　登记 SSH 主机密钥</a></details><details ><summary>离线导入 · 现场与资料</summary><a href="#fig08">08　找到已有现场或上传新文件</a><a href="#fig09">09　分别选择 Core 和分析资料</a><a href="#fig10">10　检查解析条件再开始</a><a href="#fig11">11　复用符号、源码和现场</a><a href="#fig12">12　单独上传源码包</a><a href="#fig13">13　检查资料回收站</a><a href="#fig14">14　核对现场来源与程序</a></details><details ><summary>现场复查 · 分析与 GDB</summary><a href="#fig15">15　阅读现场 #6 的分析摘要</a><a href="#fig16">16　切换线程并查找栈帧</a><a href="#fig17">17　离线 GDB 查看变量和寄存器</a><a href="#fig18">18　从寄存器转到内存与反汇编</a><a href="#fig19">19　限定地址与内存读取长度</a><a href="#fig20">20　检查程序计数器附近指令</a><a href="#fig21">21　逐文件核对符号匹配</a><a href="#fig22">22　按相似栈查找重复崩溃</a><a href="#fig23">23　关联故障前后的历史记录</a><a href="#fig24">24　选择报告格式</a></details><details ><summary>被动采集 · 计划与通知</summary><a href="#fig25">25　检查设备能否生成 Core</a><a href="#fig26">26　提交和跟踪一次采集</a><a href="#fig27">27　使用智能扫描收集已有文件</a><a href="#fig28">28　管理周期采集计划</a><a href="#fig29">29　设置监控时间和限速</a><a href="#fig30">30　区分告警确认和投递结果</a><a href="#fig31">31　核对可用通知渠道</a><a href="#fig32">32　按时间回查平台事件</a></details><details ><summary>资源监控 · 进程与线程</summary><a href="#fig33">33　查看 BMC 的资源趋势</a><a href="#fig34">34　检查本地挂载点空间</a><a href="#fig35">35　选择进程和线程采样方式</a><a href="#fig36">36　展开进程查看线程明细</a><a href="#fig37">37　搜索进程并识别 mleak</a><a href="#fig38">38　保存进程启动与依赖资料</a></details><details ><summary>内存诊断 · 趋势与明细</summary><a href="#fig39">39　连接已有服务或导入历史</a><a href="#fig40">40　核对 mleak 服务端口</a><a href="#fig41">41　查看已导入的内存曲线</a><a href="#fig42">42　选择分配快照并比较增长</a><a href="#fig43">43　按函数、线程和模块归因</a><a href="#fig44">44　定位持续增长的函数</a><a href="#fig45">45　按存活时间缩小范围</a><a href="#fig46">46　筛查疑似泄漏</a><a href="#fig47">47　下载和管理历史快照</a><a href="#fig48">48　核对已回收的快照</a><a href="#fig49">49　核对后台监控条件</a></details><details ><summary>平台维护 · 工具链与设置</summary><a href="#fig50">50　发现和选择交叉编译工具链</a><a href="#fig51">51　手动登记服务器上的 GCC</a><a href="#fig52">52　编辑工具链登记</a><a href="#fig53">53　上传并等待可信核验</a><a href="#fig54">54　独立构建和下载 mleak</a><a href="#fig55">55　设置主题并核对后台计划</a></details><details><summary>参考手册 · 12 章</summary><a href="#p1">01　按问题选择入口</a><a href="#p2">02　分别上传 Core、符号表与源码</a><a href="#p3">03　真实案例 · 无业务源码的 bios_main 现场 #6</a><a href="#p4">04　交付符号包时要保留什么</a><a href="#p5">05　设备登记与 SSH 被动采集</a><a href="#p6">06　自动解析、独立重编与 Web 离线 GDB</a><a href="#p7">07　工作台、BMC 资源和进程监控</a><a href="#p8">08　mleak 内存诊断与分配归因</a><a href="#p9">09　通用工具链、产物与实机调试边界</a><a href="#p10">10　安装、配置、升级与恢复</a><a href="#p11">11　验证结果与适用范围</a><a href="#p12">12　常见故障与维护入口</a></details></nav></aside><main><div class="intro" id="index"><h1>BMC 诊断中心 · 电脑端操作图解</h1>
+<p>2026.12.30　/　55 张网页实图　/　内部使用　/　含 12 章参考手册</p>
+<p>有 Core 从图 08 开始，查栈从图 16 开始，设备采集从图 25 开始。橙色数字对应下方说明，同一行的多个入口可按需选择。灰块和设备代号用于脱敏。截图展示已存记录与操作入口，未向设备发起采样或变更。</p>
+<p class="screen">单击截图可放大，按 Esc 返回。需要安装、备份或恢复时，直接跳到<a href="#p10">参考手册第 10 章</a>。</p>
+<div class="index"><div><strong>日常使用 · 工作台与设备</strong><a href="#fig01"><i>01</i>选择设备，打开诊断卡片</a><a href="#fig02"><i>02</i>拖动卡片并保存布局</a><a href="#fig03"><i>03</i>查找和添加设备</a><a href="#fig04"><i>04</i>登记单台设备</a><a href="#fig05"><i>05</i>批量导入设备</a><a href="#fig06"><i>06</i>只做一次临时连接检查</a><a href="#fig07"><i>07</i>登记 SSH 主机密钥</a></div><div><strong>离线导入 · 现场与资料</strong><a href="#fig08"><i>08</i>找到已有现场或上传新文件</a><a href="#fig09"><i>09</i>分别选择 Core 和分析资料</a><a href="#fig10"><i>10</i>检查解析条件再开始</a><a href="#fig11"><i>11</i>复用符号、源码和现场</a><a href="#fig12"><i>12</i>单独上传源码包</a><a href="#fig13"><i>13</i>检查资料回收站</a><a href="#fig14"><i>14</i>核对现场来源与程序</a></div><div><strong>现场复查 · 分析与 GDB</strong><a href="#fig15"><i>15</i>阅读现场 #6 的分析摘要</a><a href="#fig16"><i>16</i>切换线程并查找栈帧</a><a href="#fig17"><i>17</i>离线 GDB 查看变量和寄存器</a><a href="#fig18"><i>18</i>从寄存器转到内存与反汇编</a><a href="#fig19"><i>19</i>限定地址与内存读取长度</a><a href="#fig20"><i>20</i>检查程序计数器附近指令</a><a href="#fig21"><i>21</i>逐文件核对符号匹配</a><a href="#fig22"><i>22</i>按相似栈查找重复崩溃</a><a href="#fig23"><i>23</i>关联故障前后的历史记录</a><a href="#fig24"><i>24</i>选择报告格式</a></div><div><strong>被动采集 · 计划与通知</strong><a href="#fig25"><i>25</i>检查设备能否生成 Core</a><a href="#fig26"><i>26</i>提交和跟踪一次采集</a><a href="#fig27"><i>27</i>使用智能扫描收集已有文件</a><a href="#fig28"><i>28</i>管理周期采集计划</a><a href="#fig29"><i>29</i>设置监控时间和限速</a><a href="#fig30"><i>30</i>区分告警确认和投递结果</a><a href="#fig31"><i>31</i>核对可用通知渠道</a><a href="#fig32"><i>32</i>按时间回查平台事件</a></div><div><strong>资源监控 · 进程与线程</strong><a href="#fig33"><i>33</i>查看 BMC 的资源趋势</a><a href="#fig34"><i>34</i>检查本地挂载点空间</a><a href="#fig35"><i>35</i>选择进程和线程采样方式</a><a href="#fig36"><i>36</i>展开进程查看线程明细</a><a href="#fig37"><i>37</i>搜索进程并识别 mleak</a><a href="#fig38"><i>38</i>保存进程启动与依赖资料</a></div><div><strong>内存诊断 · 趋势与明细</strong><a href="#fig39"><i>39</i>连接已有服务或导入历史</a><a href="#fig40"><i>40</i>核对 mleak 服务端口</a><a href="#fig41"><i>41</i>查看已导入的内存曲线</a><a href="#fig42"><i>42</i>选择分配快照并比较增长</a><a href="#fig43"><i>43</i>按函数、线程和模块归因</a><a href="#fig44"><i>44</i>定位持续增长的函数</a><a href="#fig45"><i>45</i>按存活时间缩小范围</a><a href="#fig46"><i>46</i>筛查疑似泄漏</a><a href="#fig47"><i>47</i>下载和管理历史快照</a><a href="#fig48"><i>48</i>核对已回收的快照</a><a href="#fig49"><i>49</i>核对后台监控条件</a></div><div><strong>平台维护 · 工具链与设置</strong><a href="#fig50"><i>50</i>发现和选择交叉编译工具链</a><a href="#fig51"><i>51</i>手动登记服务器上的 GCC</a><a href="#fig52"><i>52</i>编辑工具链登记</a><a href="#fig53"><i>53</i>上传并等待可信核验</a><a href="#fig54"><i>54</i>独立构建和下载 mleak</a><a href="#fig55"><i>55</i>设置主题并核对后台计划</a></div></div></div><article id="fig01"><div class="tag"><span>日常使用 · 工作台与设备</span><span>图 01 / 55</span></div><h2>选择设备，打开诊断卡片</h2><div class="path">入口　工作台 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 01 选择设备，打开诊断卡片" width="1440" height="900" loading="lazy" decoding="async" src="/help/01.png"></figure><div class="call"><em>1</em><div><b>选择目标设备</b>在“目标 BMC”中选设备，核对旁边的“资源记录”时间。</div></div><div class="call"><em>2</em><div><b>查看最近趋势</b>查看 CPU 卡片内的最近采样时间。点击卡片，进入同一设备的资源历史。</div></div><div class="call"><em>3</em><div><b>编辑当前设备布局</b>若要改变首页显示内容，回到工作台点编辑布局。</div></div><div class="tip">卡片时间可能不同。曲线间断表示这段时间缺少连续记录。平台已连接不能证明设备在线，告警与事件请另核对来源。</div></article><article id="fig02"><div class="tag"><span>日常使用 · 工作台与设备</span><span>图 02 / 55</span></div><h2>拖动卡片并保存布局</h2><div class="path">入口　工作台　›　编辑布局 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 02 拖动卡片并保存布局" width="1440" height="900" loading="lazy" decoding="async" src="/help/02.png"></figure><div class="call"><em>1</em><div><b>选择卡片宽度</b>选择单列、双列或整行。趋势图建议用双列或整行。</div></div><div class="call"><em>2</em><div><b>调整顺序</b>图中②是宽度框左侧的“后移”。也可用前移或拖动卡片调整位置。</div></div><div class="call"><em>3</em><div><b>保存到当前浏览器</b>点击保存布局，退出编辑后再打开同一设备核对。</div></div><div class="tip">隐藏卡片可从顶部重新添加。换浏览器后需要重新设置，点默认布局也要保存才生效。</div></article><article id="fig03"><div class="tag"><span>日常使用 · 工作台与设备</span><span>图 03 / 55</span></div><h2>查找和添加设备</h2><div class="path">入口　设备管理 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 03 查找和添加设备" width="1440" height="900" loading="lazy" decoding="async" src="/help/03.png"></figure><div class="call"><em>1</em><div><b>搜索名称或地址</b>输入名称或 IP，可叠加项目分组、在线状态和排序。先排除重复登记。</div></div><div class="call"><em>2</em><div><b>添加单台设备</b>单台登记点右侧“添加设备”，见图 04。</div></div><div class="call"><em>3</em><div><b>批量导入</b>多台登记点左侧“批量导入”，见图 05。两种方式任选其一。</div></div><div class="tip">检查时间和采样时间分开显示。搜索不到时先重置筛选条件。</div></article><article id="fig04"><div class="tag"><span>日常使用 · 工作台与设备</span><span>图 04 / 55</span></div><h2>登记单台设备</h2><div class="path">入口　设备管理　›　添加设备 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 04 登记单台设备" width="1440" height="900" loading="lazy" decoding="async" src="/help/04.png"></figure><div class="call"><em>1</em><div><b>填管理网地址</b>填入 BMC 管理网地址。建议同时填写名称、项目、机型和固件版本，便于筛选。</div></div><div class="call"><em>2</em><div><b>填 SSH 账号</b>填写允许执行检查的 SSH 账号和对应密码。图中账号、密码已隐藏。</div></div><div class="call"><em>3</em><div><b>核对后保存</b>保存后返回设备列表，搜索新地址，看是否出现一条记录。</div></div><div class="tip">保存不会连接设备。下一步见图 07，核验主机密钥后再检查。</div></article><article id="fig05"><div class="tag"><span>日常使用 · 工作台与设备</span><span>图 05 / 55</span></div><h2>批量导入设备</h2><div class="path">入口　设备管理　›　批量导入 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 05 批量导入设备" width="1440" height="900" loading="lazy" decoding="async" src="/help/05.png"></figure><div class="call"><em>1</em><div><b>下载模板</b>下载 CSV 模板，保留表头。密码列设为文本，避免前导零丢失。</div></div><div class="call"><em>2</em><div><b>选择 CSV 或 XLSX</b>选 UTF-8 CSV 或 XLSX 活动表，先核对 IP 和重复行。</div></div><div class="call"><em>3</em><div><b>确认导入</b>核对导入范围后提交，按项目分组检查导入数量。</div></div><div class="tip">每批最多 500 台、2 MiB。重复 IP 会取消整批，修改后再提交。表内密码为明文，请限制访问。</div></article><article id="fig06"><div class="tag"><span>日常使用 · 工作台与设备</span><span>图 06 / 55</span></div><h2>只做一次临时连接检查</h2><div class="path">入口　设备管理　›　临时连接 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 06 只做一次临时连接检查" width="1440" height="900" loading="lazy" decoding="async" src="/help/06.png"></figure><div class="call"><em>1</em><div><b>指定临时设备</b>仅需单次检查时，从设备管理打开临时连接，输入目标地址。</div></div><div class="call"><em>2</em><div><b>填写账号</b>②标出 SSH 账号框。确认主机身份后填入授权账号，在另一个密码框输入密码。</div></div><div class="call"><em>3</em><div><b>检查连接</b>点击检查连接只执行一次读取，查看返回结果。</div></div><div class="tip">该方式不保存连接信息。需要定期采集时另行登记，不能把检查成功当作计划已启用。</div></article><article id="fig07"><div class="tag"><span>日常使用 · 工作台与设备</span><span>图 07 / 55</span></div><h2>登记 SSH 主机密钥</h2><div class="path">入口　设备管理　›　目标行的更多 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 07 登记 SSH 主机密钥" width="1440" height="900" loading="lazy" decoding="async" src="/help/07.png"></figure><div class="call"><em>1</em><div><b>展开目标行</b>按设备名和 IP 找到目标行，再点“更多”。图中地址已脱敏。</div></div><div class="call"><em>2</em><div><b>查看主机密钥</b>选择 SSH 主机密钥。用独立可信渠道核对指纹，匹配后在 5 分钟内确认信任。超时请重新获取并核对。</div></div><div class="call"><em>3</em><div><b>信任后再检查</b>信任后返回目标行，收起“更多”，点行内“检查”并核对检查时间。</div></div><div class="tip">③是行内按钮。菜单中的“移除”与信任无关。若密钥变化，先核对换机、刷机或地址复用情况。</div></article><article id="fig08"><div class="tag"><span>离线导入 · 现场与资料</span><span>图 08 / 55</span></div><h2>找到已有现场或上传新文件</h2><div class="path">入口　现场文件 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 08 找到已有现场或上传新文件" width="1440" height="900" loading="lazy" decoding="async" src="/help/08.png"></figure><div class="call"><em>1</em><div><b>按关键词查询</b>①标出关键词框。可同时选来源、日期，再点“查询”。找不到时点“重置”。</div></div><div class="call"><em>2</em><div><b>打开已有解析</b>已存在时点击该行的查看分析或部分解析。这里使用本地现场 #6。</div></div><div class="call"><em>3</em><div><b>新建离线现场</b>没有记录时点右上角“上传现场”，见图 09。</div></div><div class="tip">列表里的“部分解析”仍可展开查看。已有现场优先复用，避免重复采集。</div></article><article id="fig09"><div class="tag"><span>离线导入 · 现场与资料</span><span>图 09 / 55</span></div><h2>分别选择 Core 和分析资料</h2><div class="path">入口　现场文件　›　上传现场 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 09 分别选择 Core 和分析资料" width="1440" height="900" loading="lazy" decoding="async" src="/help/09.png"></figure><div class="call"><em>1</em><div><b>选择一份 Core</b>选择一个原始 ELF Core，或只含一份 Core 的归档。</div></div><div class="call"><em>2</em><div><b>选择同版符号</b>展开下拉框，选择同一固件的已有包或“上传新符号包”。完整现场也可尝试自带符号。</div></div><div class="call"><em>3</em><div><b>选源码或无源码</b>图中下拉框处于收起状态。没有源码时保留无源码。需要源码正文时选择同版归档。</div></div><div class="call"><em>4</em><div><b>匹配调试器</b>自动匹配可用调试器，或明确选择已核准的 SDK。</div></div><div class="tip">工具链提供调试器，符号包提供程序和库。放反会导致检查失败。</div></article><article id="fig10"><div class="tag"><span>离线导入 · 现场与资料</span><span>图 10 / 55</span></div><h2>检查解析条件再开始</h2><div class="path">入口　现场文件　›　上传现场 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 10 检查解析条件再开始" width="1440" height="900" loading="lazy" decoding="async" src="/help/10.png"></figure><div class="call"><em>1</em><div><b>填包内相对目录</b>仅在源码包根目录与编译路径有层级差异时填写包内相对路径。</div></div><div class="call"><em>2</em><div><b>检查环境</b>点击检查解析环境，查看匹配与缺项提示。换包、换工具链后重新检查。</div></div><div class="call"><em>3</em><div><b>检查通过后开始</b>确认检查结果且按钮可用后，点开始解析，返回列表等待结果。</div></div><div class="tip">编号 3 是检查后的下一步。图中未选文件，按钮置灰，暂不能点击。此处检查服务器解析条件，不连接 BMC。</div></article><article id="fig11"><div class="tag"><span>离线导入 · 现场与资料</span><span>图 11 / 55</span></div><h2>复用符号、源码和现场</h2><div class="path">入口　符号表管理 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 11 复用符号、源码和现场" width="1440" height="900" loading="lazy" decoding="async" src="/help/11.png"></figure><div class="call"><em>1</em><div><b>查看已有资料</b>进入符号表管理，选择符号包分类。核对架构、大小及关联现场。</div></div><div class="call"><em>2</em><div><b>筛选版本</b>按文件名、架构、SHA256 或现场编号搜索。可另点结果行的“查看索引”核对程序和库。</div></div><div class="call"><em>3</em><div><b>追加资料</b>缺少同版资料才点“上传符号包”。上传后点右上方“解析向导”选用，见图 09。</div></div><div class="tip">图中索引文件数和当前现场匹配数含义不同。最终以每个 ELF 的匹配依据为准。</div></article><article id="fig12"><div class="tag"><span>离线导入 · 现场与资料</span><span>图 12 / 55</span></div><h2>单独上传源码包</h2><div class="path">入口　符号表管理　›　源码包 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 12 单独上传源码包" width="1440" height="900" loading="lazy" decoding="async" src="/help/12.png"></figure><div class="call"><em>1</em><div><b>切换资料类型</b>图中已选源码包页签。先检查是否已有与固件对应的版本。</div></div><div class="call"><em>2</em><div><b>选择上传入口</b>点击上传源码包，选择保留目录层级的归档，核对文件后提交。</div></div><div class="call"><em>3</em><div><b>回到解析向导</b>回到解析向导选择该源码，并根据目录层级填写相对映射。</div></div><div class="tip">图中暂无源码，仍可根据 DWARF 获得行号。上传源码也不能恢复编译时已优化的变量。</div></article><article id="fig13"><div class="tag"><span>离线导入 · 现场与资料</span><span>图 13 / 55</span></div><h2>检查资料回收站</h2><div class="path">入口　符号表管理　›　回收站 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 13 检查资料回收站" width="1440" height="900" loading="lazy" decoding="async" src="/help/13.png"></figure><div class="call"><em>1</em><div><b>切换到回收站</b>切换到回收站，先确认是资料管理页，避免与分配快照、编译产物的回收站混淆。</div></div><div class="call"><em>2</em><div><b>搜索已移入的资料</b>按文件名、架构、SHA256 或现场编号搜索。图中没有记录。有结果时才可核对类别、关联记录并恢复。</div></div><div class="tip">截图显示零条记录。回收站内的文件仍占用磁盘，不能用移入回收站代替释放空间。</div></article><article id="fig14"><div class="tag"><span>离线导入 · 现场与资料</span><span>图 14 / 55</span></div><h2>核对现场来源与程序</h2><div class="path">入口　现场文件　›　详情 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 14 核对现场来源与程序" width="1440" height="900" loading="lazy" decoding="async" src="/help/14.png"></figure><div class="call"><em>1</em><div><b>核对现场编号</b>从现场文件的目标行点详情。弹窗标题为现场详情，编号以打开前的行号为准。</div></div><div class="call"><em>2</em><div><b>核对程序和来源</b>对照来源、程序、Core SHA256、信号和线程数。图中用“[摘要]”隐藏了真实哈希值。</div></div><div class="tip">示例为信号 6、24 个线程。要导出分析结果，请回到该现场的分析报告栏。</div></article><article id="fig15"><div class="tag"><span>现场复查 · 分析与 GDB</span><span>图 15 / 55</span></div><h2>阅读现场 #6 的分析摘要</h2><div class="path">入口　现场文件　›　查看分析 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 15 阅读现场 #6 的分析摘要" width="1440" height="900" loading="lazy" decoding="async" src="/help/15.png"></figure><div class="call"><em>1</em><div><b>切换解析版本</b>从解析版本下拉框选一次分析，记录现场号和解析时间。</div></div><div class="call"><em>2</em><div><b>跳到调用栈</b>先读下方“崩溃诊断摘要”中的终止信号和信号事件线索，再点“定位调用栈”。</div></div><div class="call"><em>3</em><div><b>对照历史</b>查时间关联时点右侧“关联现场”，核对故障时间。旁边的“崩溃聚类”用于查相似调用栈。</div></div><div class="tip">本例终止信号为 SIGABRT，SIGBUS 是处理路径线索。布局匹配无法严格证明同版。</div></article><article id="fig16"><div class="tag"><span>现场复查 · 分析与 GDB</span><span>图 16 / 55</span></div><h2>切换线程并查找栈帧</h2><div class="path">入口　现场文件　›　查看分析　›　定位调用栈 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 16 切换线程并查找栈帧" width="1440" height="900" loading="lazy" decoding="async" src="/help/16.png"></figure><div class="call"><em>1</em><div><b>选择线程</b>在现场线程下拉框中选择线程，核对线程号与 LWP。图中为 Thread 1（LWP 2999）。</div></div><div class="call"><em>2</em><div><b>筛选函数</b>可按函数、地址或文件名筛选。要按图中顺序浏览，先清空筛选框。</div></div><div class="call"><em>3</em><div><b>逐帧浏览</b>从首帧 #0 开始，连续点三次“下一帧”可到 #3。首帧的“上一帧”不可用。</div></div><div class="call"><em>4</em><div><b>直接选中 #3 帧</b>也可跳过③，直接点击④框出的 #3 行。蓝色高亮会从 #0 移到 #3，右侧帧号也应更新。</div></div><div class="tip">图中尚未切换。选中 #3 后，点击“线程与调用栈”右侧的蓝色“离线 GDB 调试”按钮，等待图 17 的查询页签出现。</div></article><article id="fig17"><div class="tag"><span>现场复查 · 分析与 GDB</span><span>图 17 / 55</span></div><h2>离线 GDB 查看变量和寄存器</h2><div class="path">入口　现场文件　›　查看分析　›　离线 GDB 调试 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 17 离线 GDB 查看变量和寄存器" width="1440" height="900" loading="lazy" decoding="async" src="/help/17.png"></figure><div class="call"><em>1</em><div><b>核对线程</b>确认下拉框中的线程和右侧帧号。这里选的是现场 #6 的 #3 帧。</div></div><div class="call"><em>2</em><div><b>查看源码与变量</b>点“源码与变量”。示例中 iSig = 7，标成 optimized out 的值无法从当前帧读取。</div></div><div class="call"><em>3</em><div><b>切换寄存器</b>切到寄存器前先记录当前帧，避免把不同线程的寄存器混用。</div></div><div class="tip">图 16 与图 17 的线程相同，选中的栈帧不同。灰块为脱敏区域。</div></article><article id="fig18"><div class="tag"><span>现场复查 · 分析与 GDB</span><span>图 18 / 55</span></div><h2>从寄存器转到内存与反汇编</h2><div class="path">入口　现场文件　›　查看分析　›　离线 GDB 调试 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 18 从寄存器转到内存与反汇编" width="1440" height="900" loading="lazy" decoding="async" src="/help/18.png"></figure><div class="call"><em>1</em><div><b>查看寄存器</b>先在左侧核对线程，再点“寄存器”。在自己的页面查 PC、SP，图中寄存器值已遮盖。</div></div><div class="call"><em>2</em><div><b>查看内存</b>可将可用寄存器值作为内存地址，或直接切换内存标签。</div></div><div class="call"><em>3</em><div><b>查看反汇编</b>需要核对当前指令时进入反汇编，对照同版二进制。</div></div><div class="tip">图中地址已遮盖。不同目标架构的寄存器名称和位宽可能不同。</div></article><article id="fig19"><div class="tag"><span>现场复查 · 分析与 GDB</span><span>图 19 / 55</span></div><h2>限定地址与内存读取长度</h2><div class="path">入口　现场文件　›　查看分析　›　离线 GDB 调试 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 19 限定地址与内存读取长度" width="1440" height="900" loading="lazy" decoding="async" src="/help/19.png"></figure><div class="call"><em>1</em><div><b>核对地址</b>在地址框填十六进制地址，或用旁边的 SP、PC 按钮选取地址。</div></div><div class="call"><em>2</em><div><b>限制读取长度</b>先选 16 或 64 字节，小范围检查后再扩大，最大 256 字节。</div></div><div class="call"><em>3</em><div><b>查看保存的页</b>点击“读取”。若有结果，按地址对照十六进制和 ASCII，用上一页、下一页移动。</div></div><div class="tip">图中灰块隐藏读取结果。只能读取 Core 保存的内容，页缺失不代表内存全零。</div></article><article id="fig20"><div class="tag"><span>现场复查 · 分析与 GDB</span><span>图 20 / 55</span></div><h2>检查程序计数器附近指令</h2><div class="path">入口　现场文件　›　查看分析　›　离线 GDB 调试 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 20 检查程序计数器附近指令" width="1440" height="900" loading="lazy" decoding="async" src="/help/20.png"></figure><div class="call"><em>1</em><div><b>切到反汇编</b>先在图 15 核对版本，再回到目标帧选择“反汇编”。</div></div><div class="call"><em>2</em><div><b>指定指令地址</b>输入目标指令地址。没有可靠地址时从当前 PC 附近开始。</div></div><div class="call"><em>3</em><div><b>查看附近指令</b>点“跳转地址”查看附近指令。有对应符号和行号时，再回到栈帧核对。</div></div><div class="tip">本页展示操作入口，指令正文已隐藏。信号处理器里的 PC 不一定是最初故障 PC。</div></article><article id="fig21"><div class="tag"><span>现场复查 · 分析与 GDB</span><span>图 21 / 55</span></div><h2>逐文件核对符号匹配</h2><div class="path">入口　现场文件　›　查看分析　›　符号与校验 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 21 逐文件核对符号匹配" width="1440" height="900" loading="lazy" decoding="async" src="/help/21.png"></figure><div class="call"><em>1</em><div><b>展开匹配依据</b>在分析页下方展开符号与校验，查看映射文件总数。</div></div><div class="call"><em>2</em><div><b>搜索文件</b>按文件名、Build ID 或匹配结果搜索，先查主程序，再查故障帧所属库。</div></div><div class="call"><em>3</em><div><b>核对显示数量</b>“显示 116 / 116”表示筛选后可见 116 个文件。逐行看“结果”和“依据”判断匹配程度。</div></div><div class="tip">“无 Build ID”和“仅映射布局”不能证明版本一致。优先复核主程序和故障模块，保留上一次报告。</div></article><article id="fig22"><div class="tag"><span>现场复查 · 分析与 GDB</span><span>图 22 / 55</span></div><h2>按相似栈查找重复崩溃</h2><div class="path">入口　现场文件　›　崩溃聚类 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 22 按相似栈查找重复崩溃" width="1440" height="900" loading="lazy" decoding="async" src="/help/22.png"></figure><div class="call"><em>1</em><div><b>核对页面</b>从图 08 的“现场文件”点“崩溃聚类”。①标的是已打开的弹窗标题。</div></div><div class="call"><em>2</em><div><b>查看分组</b>示例有两组，各含一份独立 Core。另有 4 份缺少业务栈，只在顶部计数。点组内现场链接复查。</div></div><div class="tip">按程序、架构、信号和业务栈归组。同一 Core 摘要只计一次，组内仍需逐例确认原因。</div></article><article id="fig23"><div class="tag"><span>现场复查 · 分析与 GDB</span><span>图 23 / 55</span></div><h2>关联故障前后的历史记录</h2><div class="path">入口　现场文件　›　查看分析　›　关联现场 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 23 关联故障前后的历史记录" width="1440" height="900" loading="lazy" decoding="async" src="/help/23.png"></figure><div class="call"><em>1</em><div><b>核对设备</b>选故障实际发生的设备，尤其注意图中本地上传包尚未选定设备。</div></div><div class="call"><em>2</em><div><b>确认故障时间</b>图中时间是默认归档时间，请先核对时区，改为实际故障时间后再查询。</div></div><div class="call"><em>3</em><div><b>查询历史</b>点击查询，对照前后 15 分钟已保存的进程和资源记录。</div></div><div class="tip">无历史数据时不会补采设备。时间接近只说明相关，不能直接证明因果。</div></article><article id="fig24"><div class="tag"><span>现场复查 · 分析与 GDB</span><span>图 24 / 55</span></div><h2>选择报告格式</h2><div class="path">入口　现场文件　›　查看分析　›　分析报告 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 24 选择报告格式" width="1440" height="900" loading="lazy" decoding="async" src="/help/24.png"></figure><div class="call"><em>1</em><div><b>网页阅读</b>先按图 15 核对解析版本。回到“分析报告”，选择 HTML 下载网页报告。</div></div><div class="call"><em>2</em><div><b>打印报告</b>打印或评审选 PDF。中文字体或渲染组件不全时改用 HTML 打印。</div></div><div class="call"><em>3</em><div><b>整包归档</b>需要整包留档时选 ZIP。另有 TXT 可全文搜索，JSON 适合后处理。</div></div><div class="tip">导出内容可能包含地址、变量及程序路径，分享前按范围脱敏。</div></article><article id="fig25"><div class="tag"><span>被动采集 · 计划与通知</span><span>图 25 / 55</span></div><h2>检查设备能否生成 Core</h2><div class="path">入口　现场文件　›　环境检查 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 25 检查设备能否生成 Core" width="1440" height="900" loading="lazy" decoding="async" src="/help/25.png"></figure><div class="call"><em>1</em><div><b>指定设备</b>从现场文件或自动监控打开环境检查，选择一台已登记设备。</div></div><div class="call"><em>2</em><div><b>输入目标 PID</b>从进程与线程页取得当前 PID，确认实例仍在运行。</div></div><div class="call"><em>3</em><div><b>仅在获准后检查</b>获准后点开始只读检查，查看限额、转储路径和空间。</div></div><div class="tip">会访问设备，间隔至少 60 秒。不会主动产生 Core，也不能保证未来崩溃时一定落盘。</div></article><article id="fig26"><div class="tag"><span>被动采集 · 计划与通知</span><span>图 26 / 55</span></div><h2>提交和跟踪一次采集</h2><div class="path">入口　采集任务 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 26 提交和跟踪一次采集" width="1440" height="900" loading="lazy" decoding="async" src="/help/26.png"></figure><div class="call"><em>1</em><div><b>新建 SSH 采集</b>新任务从 SSH 采集进入。若只想查已有任务，直接用下方筛选栏。</div></div><div class="call"><em>2</em><div><b>筛选任务状态</b>选择进行中、已完成或失败等状态。注意状态统计范围是当前页。</div></div><div class="call"><em>3</em><div><b>查看单次结果</b>③打开任务详情。按任务号查看归档数量、剩余文件和跳过原因，图中隐藏了结果摘要。</div></div><div class="tip">归档 0 份时先看扫描明细。不要连续点击再次采集。</div></article><article id="fig27"><div class="tag"><span>被动采集 · 计划与通知</span><span>图 27 / 55</span></div><h2>使用智能扫描收集已有文件</h2><div class="path">入口　采集任务　›　SSH 采集 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 27 使用智能扫描收集已有文件" width="1440" height="900" loading="lazy" decoding="async" src="/help/27.png"></figure><div class="call"><em>1</em><div><b>核对设备范围</b>只勾选本次授权的设备，检查数量，避免误选整批。</div></div><div class="call"><em>2</em><div><b>选择扫描方式</b>不知道位置选智能扫描。已知路径可改为指定目录、多目录或指定文件。</div></div><div class="call"><em>3</em><div><b>指定遍历深度</b>默认深度 3 层，不需递归时选仅当前目录。多目录最多 8 行，共享单轮预算。</div></div><div class="call"><em>4</em><div><b>控制传输速率</b>设定限速，再核对弹窗底部的范围。确需采集才点加入队列。</div></div><div class="tip">每批最多归档一份稳定文件。设备原件保留。进程名辅助定位工作目录，不过滤文件。</div></article><article id="fig28"><div class="tag"><span>被动采集 · 计划与通知</span><span>图 28 / 55</span></div><h2>管理周期采集计划</h2><div class="path">入口　自动监控 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 28 管理周期采集计划" width="1440" height="900" loading="lazy" decoding="async" src="/help/28.png"></figure><div class="call"><em>1</em><div><b>查找计划</b>搜索设备名称或地址。先查看是否已有同设备计划。</div></div><div class="call"><em>2</em><div><b>核对已有范围</b>点“详情”核对范围、时间和速率。暂停或恢复要用同行的独立按钮。已暂停时下次检查可显示为“—”。</div></div><div class="call"><em>3</em><div><b>新建监控</b>要周期检查时点“新建监控”。只采集一次请用图 26。</div></div><div class="tip">同一设备只保留一份计划。设定新的范围前先保留原设置。</div></article><article id="fig29"><div class="tag"><span>被动采集 · 计划与通知</span><span>图 29 / 55</span></div><h2>设置监控时间和限速</h2><div class="path">入口　自动监控　›　新建监控 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 29 设置监控时间和限速" width="1440" height="900" loading="lazy" decoding="async" src="/help/29.png"></figure><div class="call"><em>1</em><div><b>核对设备</b>先勾选获准设备，核对已选数量。</div></div><div class="call"><em>2</em><div><b>选目录策略</b>再指定扫描策略。尽量限制到实际保存目录。</div></div><div class="call"><em>3</em><div><b>设检查间隔</b>设检查间隔，默认 300 秒，最短 60 秒。结合负载和文件产生频率选择。</div></div><div class="call"><em>4</em><div><b>设开始时间</b>填开始时间，核对服务端和设备的时间基准。</div></div><div class="call"><em>5</em><div><b>设结束时间</b>填结束时间，确认起止相同表示全天。按需点击启用监控。</div></div><div class="tip">关闭浏览器不能停止计划。验证结束时回列表确认是否需要暂停。</div></article><article id="fig30"><div class="tag"><span>被动采集 · 计划与通知</span><span>图 30 / 55</span></div><h2>区分告警确认和投递结果</h2><div class="path">入口　告警通知 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 30 区分告警确认和投递结果" width="1440" height="900" loading="lazy" decoding="async" src="/help/30.png"></figure><div class="call"><em>1</em><div><b>按状态筛选</b>在“本页筛选”中切换状态。页头的全局未确认数可能与本页不同。</div></div><div class="call"><em>2</em><div><b>查看详情</b>按编号和时间找到目标行，点“详情”查看来源和原因。处理后再点该行的“确认”。</div></div><div class="call"><em>3</em><div><b>查看通知渠道</b>渠道说明用于查支持范围，修改渠道需由服务器管理员完成。</div></div><div class="tip">确认只更新处理状态，不会使投递自动成功或清除设备故障。告警原文已隐藏。</div></article><article id="fig31"><div class="tag"><span>被动采集 · 计划与通知</span><span>图 31 / 55</span></div><h2>核对可用通知渠道</h2><div class="path">入口　告警通知　›　渠道说明 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 31 核对可用通知渠道" width="1440" height="900" loading="lazy" decoding="async" src="/help/31.png"></figure><div class="call"><em>1</em><div><b>查看渠道说明</b>从告警通知页打开渠道说明，确认当前窗口为告警渠道。</div></div><div class="call"><em>2</em><div><b>核对支持范围</b>这里只展示说明文字，不展示外部渠道的启用状态。检查配置由谁管理、通知对象是否获准。</div></div><div class="tip">没有外部通知需求可保持站内模式。本图不证明任何外部收件人已收到消息。</div></article><article id="fig32"><div class="tag"><span>被动采集 · 计划与通知</span><span>图 32 / 55</span></div><h2>按时间回查平台事件</h2><div class="path">入口　事件记录 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 32 按时间回查平台事件" width="1440" height="900" loading="lazy" decoding="async" src="/help/32.png"></figure><div class="call"><em>1</em><div><b>输入关键词</b>输入任务号、设备标识或操作关键词，避免同时添加过多限制。</div></div><div class="call"><em>2</em><div><b>设开始日期</b>②是开始日期。再用右侧的结束日期框选定区间，按浏览器本地时间覆盖故障前后。</div></div><div class="call"><em>3</em><div><b>执行查询</b>点查询，按时间回看操作。无结果时重置再逐步收窄。</div></div><div class="tip">此页查看平台事件，原文已脱敏。要查业务崩溃原因需结合对应现场。</div></article><article id="fig33"><div class="tag"><span>资源监控 · 进程与线程</span><span>图 33 / 55</span></div><h2>查看 BMC 的资源趋势</h2><div class="path">入口　BMC资源 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 33 查看 BMC 的资源趋势" width="1440" height="900" loading="lazy" decoding="async" src="/help/33.png"></figure><div class="call"><em>1</em><div><b>核实设备</b>选择目标 BMC，核对记录时间。“基础资源监控中”表示这台设备已有采样计划，打开页面只读历史。</div></div><div class="call"><em>2</em><div><b>切换时间范围</b>在最近一小时和最近 60 点之间切换。沿曲线查看单个时间点。</div></div><div class="call"><em>3</em><div><b>刷新已有记录</b>刷新记录只读平台历史。手动采样会主动访问 BMC，需先获准。</div></div><div class="tip">常规资源和进程采样共用 60 秒间隔。横轴按采样点排列。断点前后的时间跨度可能不同，不能直接按斜率计算增长速度。</div></article><article id="fig34"><div class="tag"><span>资源监控 · 进程与线程</span><span>图 34 / 55</span></div><h2>检查本地挂载点空间</h2><div class="path">入口　BMC资源　›　磁盘空间 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 34 检查本地挂载点空间" width="1440" height="900" loading="lazy" decoding="async" src="/help/34.png"></figure><div class="call"><em>1</em><div><b>查看分区统计</b>向下滚动到磁盘空间，区分本地闪存、内存盘和只读分区。</div></div><div class="call"><em>2</em><div><b>选择挂载点</b>选中 /conf，核对右侧“/conf 可用空间”趋势。比较使用率时，按同一时间、同一路径对照 df -k 的 Use% 列。</div></div><div class="tip">只读根分区 100% 不等于 /conf 已满。联合进程样本不补读磁盘，时间戳可能较早。</div></article><article id="fig35"><div class="tag"><span>资源监控 · 进程与线程</span><span>图 35 / 55</span></div><h2>选择进程和线程采样方式</h2><div class="path">入口　进程与线程 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 35 选择进程和线程采样方式" width="1440" height="900" loading="lazy" decoding="async" src="/help/35.png"></figure><div class="call"><em>1</em><div><b>确认设备</b>核对设备与监控状态。已暂停时，进程数、线程数、异常数和 RSS 来自已有样本。</div></div><div class="call"><em>2</em><div><b>选择采样模式</b>默认先用摘要。需要线程明细时选择指定进程模式，深度诊断仅用于受控单次排查。</div></div><div class="call"><em>3</em><div><b>按名称或 PID 筛选</b>按进程名、线程名、PID 或 TID 筛选。摘要没有逐线程数据，不能据此排除异常线程。</div></div><div class="call"><em>4</em><div><b>查看进程树</b>切换进程树查看父子关系，再展开目标行。</div></div><div class="tip">未做新采样时看不到新线程。保护已触发时先检查原因，解除保护本身不会采样。</div></article><article id="fig36"><div class="tag"><span>资源监控 · 进程与线程</span><span>图 36 / 55</span></div><h2>展开进程查看线程明细</h2><div class="path">入口　进程与线程　›　点击进程行 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 36 展开进程查看线程明细" width="1440" height="900" loading="lazy" decoding="async" src="/help/36.png"></figure><div class="call"><em>1</em><div><b>展开目标行</b>点击进程名或行首展开入口，确认高亮行。</div></div><div class="call"><em>2</em><div><b>核对 PID 与趋势</b>核对 PID、父进程、RSS 和线程总数。只有同一实例的连续样本才适合比较。</div></div><div class="call"><em>3</em><div><b>查看线程维度</b>依次查看 TID / 线程名称、状态、CPU、关联分配数和关联分配内存。图中为摘要，只有线程数，没有明细行。</div></div><div class="tip">未关联或横线代表没有对应数据。还需明细时，按授权范围另行采集指定进程。</div></article><article id="fig37"><div class="tag"><span>资源监控 · 进程与线程</span><span>图 37 / 55</span></div><h2>搜索进程并识别 mleak</h2><div class="path">入口　进程管理 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 37 搜索进程并识别 mleak" width="1440" height="900" loading="lazy" decoding="async" src="/help/37.png"></figure><div class="call"><em>1</em><div><b>选择设备</b>确认设备和最近快照时间。手动刷新进程会主动读取 BMC，按页面冷却提示操作。</div></div><div class="call"><em>2</em><div><b>搜索名称或 PID</b>可按名称、PID、端口或路径查找。同名进程要区分 PID。</div></div><div class="call"><em>3</em><div><b>筛选能力</b>用“全部能力”筛选。图中尚未选行。点进程后，右侧才显示详情。</div></div><div class="call"><em>4</em><div><b>登记进程资料</b>确需补录启动资料时点新增配置。</div></div><div class="tip">“mleak / 端口”显示未知时，先检查快照时间，不能据此认定服务未启用。新增配置只登记资料。</div></article><article id="fig38"><div class="tag"><span>资源监控 · 进程与线程</span><span>图 38 / 55</span></div><h2>保存进程启动与依赖资料</h2><div class="path">入口　进程管理　›　新增配置 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 38 保存进程启动与依赖资料" width="1440" height="900" loading="lazy" decoding="async" src="/help/38.png"></figure><div class="call"><em>1</em><div><b>填进程名</b>填写与实际进程吻合的名称，有可靠依据时补充程序绝对路径。</div></div><div class="call"><em>2</em><div><b>指定启动方式</b>按已核实的启动方式选择，尚未核实时保留自动识别。</div></div><div class="call"><em>3</em><div><b>登记依赖</b>填写依赖进程名，多个条目以逗号分隔。目标架构按实际编译工具填写。</div></div><div class="call"><em>4</em><div><b>保存平台资料</b>核对后保存平台资料，在已配置分类复查。</div></div><div class="tip">此表单不向 BMC 下发命令，也不会为服务授予维护权限。变更业务前另行核对风险和恢复条件。</div></article><article id="fig39"><div class="tag"><span>内存诊断 · 趋势与明细</span><span>图 39 / 55</span></div><h2>连接已有服务或导入历史</h2><div class="path">入口　内存泄漏 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 39 连接已有服务或导入历史" width="1440" height="900" loading="lazy" decoding="async" src="/help/39.png"></figure><div class="call"><em>1</em><div><b>选择设备</b>选择设备。若已有历史，直接打开“已导入记录”，见图 41。</div></div><div class="call"><em>2</em><div><b>确认进程</b>图中显示“连接后识别”。连接成功后再核对进程名、PID 和端口。</div></div><div class="call"><em>3</em><div><b>按需实时查看</b>“实时查看”会访问已有服务。待连接时暂停、采集明细均不可用，连接后按需暂停。</div></div><div class="call"><em>4</em><div><b>导入离线历史</b>首次导入点右上角“导入历史”，选择统计 JSON 或支持的 JSONL 文件。</div></div><div class="tip">历史趋势和分配明细是两类资料。导入历史无法产生原始分配块。</div></article><article id="fig40"><div class="tag"><span>内存诊断 · 趋势与明细</span><span>图 40 / 55</span></div><h2>核对 mleak 服务端口</h2><div class="path">入口　内存泄漏　›　高级设置 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 40 核对 mleak 服务端口" width="1440" height="900" loading="lazy" decoding="async" src="/help/40.png"></figure><div class="call"><em>1</em><div><b>展开高级设置</b>点“高级设置”展开下方说明，核对自动选择的依据。</div></div><div class="call"><em>2</em><div><b>选择连接方式</b>优先自动选择。只有明确知道已运行服务的监听端口时才选择指定直连端口。</div></div><div class="call"><em>3</em><div><b>核对后再查看</b>核对目标后点实时查看，确认返回的进程身份与所选实例一致。</div></div><div class="tip">连接被拒绝时先查服务状态，等待冷却结束。不要逐个猜测端口。</div></article><article id="fig41"><div class="tag"><span>内存诊断 · 趋势与明细</span><span>图 41 / 55</span></div><h2>查看已导入的内存曲线</h2><div class="path">入口　内存泄漏　›　已导入记录 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 41 查看已导入的内存曲线" width="1440" height="900" loading="lazy" decoding="async" src="/help/41.png"></figure><div class="call"><em>1</em><div><b>选择历史记录</b>在“实时监控”页签中打开“已导入记录”。看到“离线历史”后核对进程、PID 与记录时间。</div></div><div class="call"><em>2</em><div><b>查看两组趋势</b>在②区域移动游标，对照同一时刻的未释放内存与 RSS。图表获得焦点后可用方向键逐点查看。</div></div><div class="tip">“—”表示该项没有数据。首末变化只反映选定区间，RSS 上升本身不能证明泄漏。</div></article><article id="fig42"><div class="tag"><span>内存诊断 · 趋势与明细</span><span>图 42 / 55</span></div><h2>选择分配快照并比较增长</h2><div class="path">入口　内存泄漏　›　分配分析 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 42 选择分配快照并比较增长" width="1440" height="900" loading="lazy" decoding="async" src="/help/42.png"></figure><div class="call"><em>1</em><div><b>导入明细</b>选择含 blocks 的 JSON，每批最多 30 份，单份不超过 48 MiB、65,536 条。若中途失败，检查已读取、失败和未处理三类结果。</div></div><div class="call"><em>2</em><div><b>选目标快照</b>在“当前快照”选目标 B，核对可见块、总块和完整率。</div></div><div class="call"><em>3</em><div><b>设置增长对比</b>本图标出“增长对比”入口，尚无基线。另有同会话较早的 A 时才可选取，增量按 B 减 A 计算。</div></div><div class="call"><em>4</em><div><b>导出报告</b>检查筛选范围后导出报告。</div></div><div class="tip">不要用同一份快照充当基线与目标，也不要跨重启计算净增量。</div></article><article id="fig43"><div class="tag"><span>内存诊断 · 趋势与明细</span><span>图 43 / 55</span></div><h2>按函数、线程和模块归因</h2><div class="path">入口　内存泄漏　›　分配分析　›　归因选项 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 43 按函数、线程和模块归因" width="1440" height="900" loading="lazy" decoding="async" src="/help/43.png"></figure><div class="call"><em>1</em><div><b>按函数汇总</b>本图停在“函数归因”。核对函数和库，也可切换模块归因。</div></div><div class="call"><em>2</em><div><b>查线程</b>②是切换入口。点“线程归因”后，表格才显示线程名与 TID。</div></div><div class="call"><em>3</em><div><b>查原始块</b>点“分配明细”后，查看单块大小和分配位置。</div></div><div class="call"><em>4</em><div><b>筛选明细</b>用关键词收窄结果，再区分原始分配点和最近重分配点。</div></div><div class="tip">先确认是否截断。只有可见记录时，汇总结果不能代表整个进程。</div></article><article id="fig44"><div class="tag"><span>内存诊断 · 趋势与明细</span><span>图 44 / 55</span></div><h2>定位持续增长的函数</h2><div class="path">入口　内存泄漏　›　函数趋势 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 44 定位持续增长的函数" width="1440" height="900" loading="lazy" decoding="async" src="/help/44.png"></figure><div class="call"><em>1</em><div><b>核对会话</b>选择目标快照。图表使用相同进程会话的最近记录。</div></div><div class="call"><em>2</em><div><b>搜索函数</b>按函数或模块名筛选。没有结果时先清空关键词。</div></div><div class="call"><em>3</em><div><b>切换观察点</b>选定函数和库，查看持有字节及较上次变化。示例只有一个采集点，不能判断是否持续增长。</div></div><div class="tip">最多对照最近 12 份快照。只有一个点时无法判断趋势，不完整的样本可能出现空缺。</div></article><article id="fig45"><div class="tag"><span>内存诊断 · 趋势与明细</span><span>图 45 / 55</span></div><h2>按存活时间缩小范围</h2><div class="path">入口　内存泄漏　›　存活分析 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 45 按存活时间缩小范围" width="1440" height="900" loading="lazy" decoding="async" src="/help/45.png"></figure><div class="call"><em>1</em><div><b>选定快照</b>选择要检查的快照，先确认设备和服务器时间是否一致。</div></div><div class="call"><em>2</em><div><b>设置最短存活时间</b>切换至少 10 分钟、1 小时或 24 小时等范围，观察长期保留块。</div></div><div class="call"><em>3</em><div><b>保存分析</b>记录时间筛选条件并导出，结合业务生命周期核对。</div></div><div class="tip">长期驻留的缓存可能符合设计。核查对象上限、清理时机及业务结束后是否下降。</div></article><article id="fig46"><div class="tag"><span>内存诊断 · 趋势与明细</span><span>图 46 / 55</span></div><h2>筛查疑似泄漏</h2><div class="path">入口　内存泄漏　›　泄漏评分 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 46 筛查疑似泄漏" width="1440" height="900" loading="lazy" decoding="async" src="/help/46.png"></figure><div class="call"><em>1</em><div><b>确认快照</b>选定同一进程会话的最新完整快照。</div></div><div class="call"><em>2</em><div><b>筛选分配点</b>有结果时按函数或模块筛选。图中显示证据不足，搜索无法补齐样本。</div></div><div class="call"><em>3</em><div><b>导出供复查</b>导出前先看“评分依据”。按钮可用不代表证据充分。若显示“证据不足”，报告只能用于记录当前样本情况。</div></div><div class="tip">至少需要三份时间不同、同会话且连续完整的快照。评分用于排序，不能独立确认泄漏。</div></article><article id="fig47"><div class="tag"><span>内存诊断 · 趋势与明细</span><span>图 47 / 55</span></div><h2>下载和管理历史快照</h2><div class="path">入口　内存泄漏　›　历史快照 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 47 下载和管理历史快照" width="1440" height="900" loading="lazy" decoding="async" src="/help/47.png"></figure><div class="call"><em>1</em><div><b>搜索记录</b>按设备、进程、PID 或文件名搜索，可配合日期框筛选。核对快照编号和会话标识。</div></div><div class="call"><em>2</em><div><b>勾选当前范围</b>②是表头全选框。也可逐行勾选。图中已选 0 份，请先核对数量和体积。</div></div><div class="call"><em>3</em><div><b>下载 ZIP</b>批量下载 ZIP，核对原始 JSON 和 SHA-256 清单。</div></div><div class="call"><em>4</em><div><b>查看已移入的记录</b>切换回收站查找已移入记录，不要重复导入。</div></div><div class="tip">每批最多 20 份、64 MiB。单条也可下载 JSON、导出报告或打开分析。</div></article><article id="fig48"><div class="tag"><span>内存诊断 · 趋势与明细</span><span>图 48 / 55</span></div><h2>核对已回收的快照</h2><div class="path">入口　内存泄漏　›　历史快照　›　回收站 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 48 核对已回收的快照" width="1440" height="900" loading="lazy" decoding="async" src="/help/48.png"></figure><div class="call"><em>1</em><div><b>查看回收站</b>进入历史快照的回收站，核对页面上显示的已回收数量。</div></div><div class="call"><em>2</em><div><b>按快照检索</b>在②输入进程名或 PID，配合旁边的日期框按保存日期筛选，再核对会话标识。</div></div><div class="call"><em>3</em><div><b>核对后恢复</b>图中尚未勾选，③“恢复所选”不可用。选中后才可批量恢复，也可单行恢复，再到“已保存”复查。</div></div><div class="tip">这里只展示恢复入口，未恢复任何记录。回收不释放磁盘空间。</div></article><article id="fig49"><div class="tag"><span>内存诊断 · 趋势与明细</span><span>图 49 / 55</span></div><h2>核对后台监控条件</h2><div class="path">入口　内存泄漏　›　监控配置 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 49 核对后台监控条件" width="1440" height="900" loading="lazy" decoding="async" src="/help/49.png"></figure><div class="call"><em>1</em><div><b>选择模式</b>先在实时监控核验服务，再按负载选择轻量、智能或深度。</div></div><div class="call"><em>2</em><div><b>设明细间隔</b>仅需统计时保留轻量模式。即使输入框可编辑，轻量模式也不会自动采集明细。轻量模式只读统计。</div></div><div class="call"><em>3</em><div><b>设增长阈值</b>需要明细时按模式设置间隔、增长阈值和停止次数。0 表示不限，做有限验证时应设置明确次数。</div></div><div class="call"><em>4</em><div><b>按需启用</b>获准后启用，检查后台状态；结束时单独停止后台任务。</div></div><div class="tip">图中没有实时连接，按钮置灰。启用后需在后台任务区停止，暂停前台不会停止任务。网页服务重启后需重新核对，任务保持关闭。</div></article><article id="fig50"><div class="tag"><span>平台维护 · 工具链与设置</span><span>图 50 / 55</span></div><h2>发现和选择交叉编译工具链</h2><div class="path">入口　工具链管理 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 50 发现和选择交叉编译工具链" width="1440" height="900" loading="lazy" decoding="async" src="/help/50.png"></figure><div class="call"><em>1</em><div><b>扫描可信目录</b>①至③是三种来源，按需任选。已有可信目录时点“扫描工具链”，核对去重后的路径和架构。</div></div><div class="call"><em>2</em><div><b>上传 SDK</b>只有本地压缩包时使用上传入口，等待管理员核准。</div></div><div class="call"><em>3</em><div><b>手工登记</b>已知服务器路径时可手动新增。</div></div><div class="call"><em>4</em><div><b>查找目标架构</b>按名称或架构搜索，用可编译状态筛选。</div></div><div class="tip">相同 SDK 的多个来源可能合并为一行。GCC 可用也不保证 SDK 自带 GDB。</div></article><article id="fig51"><div class="tag"><span>平台维护 · 工具链与设置</span><span>图 51 / 55</span></div><h2>手动登记服务器上的 GCC</h2><div class="path">入口　工具链管理　›　新增工具链 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 51 手动登记服务器上的 GCC" width="1440" height="900" loading="lazy" decoding="async" src="/help/51.png"></figure><div class="call"><em>1</em><div><b>指定显示名</b>填写便于区分目标架构和版本的名称。</div></div><div class="call"><em>2</em><div><b>填 GCC 绝对路径</b>填写服务器可信目录中的 GCC 路径或前缀，不要填 Windows 路径。</div></div><div class="call"><em>3</em><div><b>保存并检测</b>点保存并检测，返回图 50 所示列表检查版本和可用状态。</div></div><div class="tip">找不到文件时核对服务账号权限、SDK 根目录、bin、sysroot 和配套工具。</div></article><article id="fig52"><div class="tag"><span>平台维护 · 工具链与设置</span><span>图 52 / 55</span></div><h2>编辑工具链登记</h2><div class="path">入口　工具链管理　›　编辑 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 52 编辑工具链登记" width="1440" height="900" loading="lazy" decoding="async" src="/help/52.png"></figure><div class="call"><em>1</em><div><b>调整显示名</b>从目标行选择编辑，核对当前显示名称。</div></div><div class="call"><em>2</em><div><b>核对 GCC 路径或前缀</b>图中“[本地路径]”为脱敏占位。实际操作时核对服务器上的 GCC 路径或前缀，不要照抄占位文字。</div></div><div class="call"><em>3</em><div><b>重新检测</b>点“保存并检测”。弹窗关闭后回到列表查看目标架构和版本。</div></div><div class="tip">若 SDK 内容发生变化，应重新扫描并核对指纹。删除登记不删除历史产物。</div></article><article id="fig53"><div class="tag"><span>平台维护 · 工具链与设置</span><span>图 53 / 55</span></div><h2>上传并等待可信核验</h2><div class="path">入口　工具链管理　›　上传压缩包 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 53 上传并等待可信核验" width="1440" height="900" loading="lazy" decoding="async" src="/help/53.png"></figure><div class="call"><em>1</em><div><b>选择 SDK 归档</b>选择含 bin 和配套运行文件的完整归档，保持 SDK 内部布局。</div></div><div class="call"><em>2</em><div><b>上传到隔离区</b>选好文件后才可点开始上传。完成后返回列表核对摘要，管理员核准后重新扫描，在向导点刷新工具链。</div></div><div class="tip">单包最大 1 GiB。上传完成不代表已被信任；只含一个 GCC 可执行文件通常无法独立编译。</div></article><article id="fig54"><div class="tag"><span>平台维护 · 工具链与设置</span><span>图 54 / 55</span></div><h2>独立构建和下载 mleak</h2><div class="path">入口　工具链管理　›　编译产物 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 54 独立构建和下载 mleak" width="1440" height="900" loading="lazy" decoding="async" src="/help/54.png"></figure><div class="call"><em>1</em><div><b>按工具链编译</b>选择已核对的工具链，点“编译 mleak”。等待完成，再从产物详情检查架构、ABI 和校验结果。</div></div><div class="call"><em>2</em><div><b>筛选产物</b>在编译产物区按工具链筛选，核对构建时间与源码指纹。</div></div><div class="call"><em>3</em><div><b>下载已校验版本</b>③指向“下载”。先用同行的“详情”核对清单，再点③下载所选版本。</div></div><div class="call"><em>4</em><div><b>查看产物回收站</b>展开“产物回收站”。图中数量为 0，有记录时再查看版本和保护原因。</div></div><div class="tip">彻底删除须另行人工确认，平台不自动清理。图中未执行新构建或删除。编译成功不代表目标进程已启用服务。</div></article><article id="fig55"><div class="tag"><span>平台维护 · 工具链与设置</span><span>图 55 / 55</span></div><h2>设置主题并核对后台计划</h2><div class="path">入口　系统设置 <a class="back" href="#index">　返回目录</a></div><figure><img tabindex="0" alt="图 55 设置主题并核对后台计划" width="1440" height="900" loading="lazy" decoding="async" src="/help/55.png"></figure><div class="call"><em>1</em><div><b>自动适配</b>图中当前为浅色。若要随浏览器环境自动调整，改选①“跟随系统”。</div></div><div class="call"><em>2</em><div><b>切换主题</b>固定深色时选②。要切回浅色可点相邻的“浅色”，刷新网页核对偏好。</div></div><div class="call"><em>3</em><div><b>复核采集计划</b>点击查看采集计划，核实哪些设备仍有后台计划。</div></div><div class="tip">网页中的平台配置为只读展示。升级、备份、恢复命令与访问边界见正文第 10 节。</div></article><div class="reference"><h1>BMC 诊断中心使用与运维手册</h1>
+<p>2026 年 12 月 30 日修订　·　内部使用　·　电脑端　·　无关联 Bug 编号</p>
+<p>适用于固件开发、测试和编译服务器维护人员。本文记录已实现能力与历史验证范围。版本以实际发布目录和校验清单为准，尚未发布正式 V1.0 标签。</p>
+<p><strong>已有 Core 和 rootfs_symbol.tgz 的读者，直接看第 02 节。</strong> 不需要先添加设备、启用监控或找到业务源码。已在设备上产生 Core 时，按第 05 节采集。首次搭建服务请从第 10 节开始。</p>
+<blockquote>
+<p>站点没有统一登录。请仅在受控管理网开放。能访问网页的人员可能读取现场数据或发起设备操作。不要将原始 Core、源码、私钥、含凭据的配置或内部报告放入公开共享目录。</p>
+</blockquote>
+<h2 id="p1">01　按问题选择入口</h2>
+<table>
+<thead>
+<tr>
+<th>我现在有什么</th>
+<th>去哪里</th>
+<th>能得到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core 和符号包</td>
+<td>现场文件 → 上传现场</td>
+<td>自动匹配、线程栈、行号及可恢复的变量</td>
+</tr>
+<tr>
+<td>已归档的历史现场</td>
+<td>现场文件 → 查看分析</td>
+<td>切换解析版本、离线 GDB</td>
+</tr>
+<tr>
+<td>BMC 上已有崩溃文件</td>
+<td>设备管理 → 采集任务</td>
+<td>限速下载、关联程序和库、归档</td>
+</tr>
+<tr>
+<td>日志有崩溃但找不到文件</td>
+<td>现场文件 → 环境检查</td>
+<td>核对目标 PID、限制、规则和存储位置</td>
+</tr>
+<tr>
+<td>CPU 高、内存少或分区满</td>
+<td>工作台 → BMC 资源</td>
+<td>按设备查看趋势和挂载点</td>
+</tr>
+<tr>
+<td>进程异常或疑似卡住</td>
+<td>进程与线程</td>
+<td>从摘要逐步缩小到目标线程</td>
+</tr>
+<tr>
+<td>内存长期上涨</td>
+<td>内存泄漏 → 分配分析</td>
+<td>快照差异、函数、线程和存活时间</td>
+</tr>
+<tr>
+<td>需要编译 mleak</td>
+<td>工具链管理</td>
+<td>扫描 SDK、独立构建、复核、下载</td>
+</tr>
+<tr>
+<td>排查历史失败</td>
+<td>采集任务、事件记录、告警通知</td>
+<td>区分采集失败、保护延后和解析失败</td>
+</tr>
+</tbody>
+</table>
+<h3>从现场到结论</h3>
+<ol>
+<li>保存原件。已有包优先离线导入，只有缺现场时才考虑访问设备。</li>
+<li>区分“文件传完”“映射匹配”“确认同版”和“能还原源码”。四项需要分别核对。</li>
+<li>先查终止信号与对应线程，再向外找首个有意义的业务帧。保存匹配依据、变量和未证实项。</li>
+<li>获得更好的符号或源码后重新解析，保留原结果对照。无需再次制造崩溃。</li>
+</ol>
+<h3>数据如何流转</h3>
+<p>Windows 浏览器通过 HTTPS 访问 Linux 编译服务器。浏览器负责选择设备、上传资料、展示结果。服务器负责调度、存储、匹配符号和运行离线 GDB。BMC 仅在采集、监控、实时读取或经确认的维护操作中参与。采集工作不要求在 BMC 上安装完整调试器。</p>
+<table>
+<thead>
+<tr>
+<th>使用路径</th>
+<th>数据从哪里来</th>
+<th>处理结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>离线导入</td>
+<td>Core、现场包、符号和可选源码</td>
+<td>本地归档、解析版本、交互查询和报告</td>
+</tr>
+<tr>
+<td>SSH 被动采集</td>
+<td>设备已有 Core、可读取的程序及依赖</td>
+<td>服务器保存原件与清单。缺失项目单独核对</td>
+</tr>
+<tr>
+<td>资源与进程监控</td>
+<td>设备只读样本</td>
+<td>按设备保存历史、保护状态和告警</td>
+</tr>
+<tr>
+<td>mleak 分析</td>
+<td>已运行的统计服务或导入记录</td>
+<td>统计趋势、分配明细和归因</td>
+</tr>
+</tbody>
+</table>
+<p>页面右上角的平台连接状态只表示浏览器与诊断中心的通信状态。检查设备时还要看所选设备、最近检查时间和采样时间。换设备后重新核对 PID、历史来源和时间范围。</p>
+<h2 id="p2">02　分别上传 Core、符号表与源码</h2>
+<p>开始前请确认服务器已按第 10 节配置隔离环境、ELF 解析组件及适用的 GDB。已有部署可直接进入向导检查。</p>
+<ol>
+<li>打开 <strong>现场文件 → 上传现场</strong>，进入 <strong>CoreDump 解析向导</strong>。选择一份 Core 文件或单现场包。</li>
+<li>在 <strong>符号包</strong> 选择自动匹配、使用现场自带符号、已保存的包或上传新符号包。首次处理外部固件时，优先明确选中对应版本的包。</li>
+<li>在 <strong>源码包</strong> 选择无源码、已保存的包或上传新源码。源码在归档的子目录内时填包内相对目录，例如 <code>release/src</code>，不要填 Windows 盘符。</li>
+<li>在 <strong>调试工具链</strong> 选择自动匹配、服务器调试器或已核准的 SDK。新上传的工具链须经管理员核验，完成后点击 <strong>刷新工具链</strong>。</li>
+<li>点击 <strong>检查解析环境</strong>，核对架构、符号、工具和缺项提示。改动任一输入后重新检查。按钮可用后点击 <strong>开始解析</strong>，等待队列完成，记录现场号和解析版本。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>输入</th>
+<th>可用形式</th>
+<th>限制和注意事项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core，必选</td>
+<td>原始 ELF、tar.gz、tgz、ZIP</td>
+<td>最大 256 MiB。压缩包只放一份 ELF Core，文件名可以带时间和进程名</td>
+</tr>
+<tr>
+<td>符号包，可选</td>
+<td>rootfs_symbol.tgz 或 ZIP</td>
+<td>最大 1 GiB，解压预算 2 GiB。按板端路径保存真实 ELF 文件</td>
+</tr>
+<tr>
+<td>完整采集包</td>
+<td>原工具生成的现场包</td>
+<td>已包含程序和库时可先单独上传，缺调试信息再补充</td>
+</tr>
+<tr>
+<td>业务源码，可选</td>
+<td>tgz、tar.gz、zip 或已配置的可信工程</td>
+<td>需与二进制版本一致。源码文本不能替代调试符号</td>
+</tr>
+</tbody>
+</table>
+<h3>后续复用与判断</h3>
+<p>在 <strong>符号表管理</strong> 中按资料类型查找已有符号和源码，核对版本、文件名和摘要。多个 Core 可复用同一构建的资料。移入回收站后保留原文件和历史解析，不能据此认定磁盘空间已释放。切换到其他固件时重新核对，自动匹配给出的候选仍需查看依据。</p>
+<ul>
+<li><strong>已关联符号包</strong> 表示两份输入已按摘要关联。核对解析详情中的架构、主程序和逐文件结果。</li>
+<li><strong>部分解析</strong> 时仍可查看已恢复的内容。先读缺项、版本证据和断栈提示，再判断哪些帧可以使用。</li>
+<li><strong>重新解析</strong> 用于保留同一现场的多次分析。更换符号时在向导核对新包和现场关联，保留原记录。</li>
+<li><strong>上传失败</strong> 时先检查是否传反、是否包含多个 Core、解压体积、主程序和目录结构。不要把编译器安装包当作符号包。</li>
+</ul>
+<p><strong>两个环境检查的区别</strong>　向导中的“检查解析环境”面向上传资料与服务器。现场文件或自动监控中的“环境检查”会只读访问已登记 BMC 上的目标进程。只做离线调试时使用前者。</p>
+<h2 id="p3">03　真实案例 · 无业务源码的 bios_main 现场 #6</h2>
+<p>原始输入为一份 bios_main 崩溃包和 rootfs_symbol.tgz。早期先在隔离环境验证双包上传，后续站点以现场 #6 完成离线调试与验收。编号只在对应数据库内有效，其他站点应按文件、架构与构建信息定位。</p>
+<table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>实际结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目标及编译信息</td>
+<td>ARMv5T、EABI5、软浮点、GCC 13.2.0、glibc 2.38</td>
+</tr>
+<tr>
+<td>调试工具</td>
+<td>Bootlin ARMv5 EABI 2024.02-1，GDB 14.1。SDK 自带 glibc 2.39，回溯用附件的 2.38</td>
+</tr>
+<tr>
+<td>还原范围</td>
+<td>PID 2898，24 个线程、188 帧，主程序和 115 个共享库共 116 个 ELF 布局匹配</td>
+</tr>
+<tr>
+<td>复查入口</td>
+<td>线程 1，LWP 2999，第 3 帧 BMC_SignalEventHandleThread，bmc_signal.c 第 495 行</td>
+</tr>
+<tr>
+<td>可见变量</td>
+<td>iSig = 7，iRet 和 pArg 已优化。未提供源码正文</td>
+</tr>
+<tr>
+<td>可信程度</td>
+<td>关键 ELF 缺少 GNU Build ID，无法严格证明同版，保留部分解析标记</td>
+</tr>
+</tbody>
+</table>
+<p><strong>怎么读这份栈</strong>　Core 的终止信号是 SIGABRT。信号处理线程中的 iSig 为 7，在该 ARM Linux 环境对应 SIGBUS。结合 abort 调用链，支持“处理信号后调用 abort”的解释。处理信号的线程与触发信号的线程可能不同。第 495 行是处理路径上的位置，原始 SIGBUS 的触发线程、地址和业务语句仍未确定。</p>
+<p><strong>下一份最有价值的材料</strong>　同一时间段的原始信号日志、故障 PC 和地址，以及能证明固件版本的原版 ELF 或构建清单。需要查看第 495 行的文字时再补同版本源码。</p>
+<p><strong>复查方法</strong>　打开同一解析版本，先记下当前线程，再切换到另一个线程，确认线程号与栈列表一起变化。回到表中所列线程和帧，核对函数、行号和参数。若显示帧号不同，按 LWP、模块和函数名交叉定位。没有同版源码正文时，不推断该行具体语句。</p>
+<h2 id="p4">04　交付符号包时要保留什么</h2>
+<p><strong>给固件构建人员的要求</strong>　从同一次构建保留未裁剪的程序与库，按运行路径打包。最小范围是主程序和相关动态库，建议同时保留动态加载器、libc，以及实际依赖的线程库、C++ 运行库和栈展开库。仅交付函数名列表、链接 map 或软链接通常无法满足 Web 双包解析。</p>
+<pre><code class="text">rootfs_symbol/
+  usr/local/bin/app             主程序，按实际路径替换
+  usr/local/lib/libbusiness.so  业务动态库
+  lib/libc.so.6                 以目标固件的目录为准
+  lib/ld-linux.so.3             示例加载器
+  usr/lib/libstdc++.so.6        仅在相关程序依赖时需要
+  manifest.json                 建议记录固件、构建编号和摘要
+</code></pre>
+
+<table>
+<thead>
+<tr>
+<th>信息</th>
+<th>可以回答的问题</th>
+<th>缺失时的典型表现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ELF 头、加载段、映射路径</td>
+<td>架构、位宽、端序与加载布局是否一致</td>
+<td>拒绝匹配或地址无法归属</td>
+</tr>
+<tr>
+<td>.symtab、.strtab、.dynsym</td>
+<td>这段地址属于哪个函数</td>
+<td>仅导出名或问号</td>
+</tr>
+<tr>
+<td>.debug_info、.debug_abbrev、.debug_str</td>
+<td>参数、变量、类型和成员是什么</td>
+<td>只能看到函数和地址</td>
+</tr>
+<tr>
+<td>.debug_line</td>
+<td>地址对应哪个文件、哪一行</td>
+<td>有函数名，没行号</td>
+</tr>
+<tr>
+<td>.debug_loc 或 .debug_loclists</td>
+<td>当前指令处变量存放在哪里</td>
+<td>部分变量不可恢复</td>
+</tr>
+<tr>
+<td>.eh_frame、.debug_frame、.ARM.exidx 等</td>
+<td>如何展开调用者</td>
+<td>可能提前断栈</td>
+</tr>
+<tr>
+<td>GNU Build ID、同次构建清单</td>
+<td>文件是否来自预期构建</td>
+<td>只能报告布局相符等有限依据</td>
+</tr>
+</tbody>
+</table>
+<h3>收包前核对</h3>
+<p>记录固件标识、目标架构和 ABI、编译器版本、对应主程序与库路径、构建清单及文件摘要。若有分离式调试文件，请同时保存配对的运行 ELF。只有内核符号不能解析用户态 Core。仅有工具链也不能恢复已经剥离的业务调试信息。</p>
+<h2 id="p5">05　设备登记与 SSH 被动采集</h2>
+<h3>第一次连接</h3>
+<ol>
+<li>在设备管理新增内网 IPv4、名称、项目和 SSH 账号。CSV 或 XLSX 批量导入最多 500 台、2 MiB，IP 必填，重复地址会取消整批。</li>
+<li>点击 SSH 主机密钥获取公钥。通过可信控制台独立核对 SHA256 指纹，5 分钟内点击“确认信任并保存”，无需手输长指纹。超过 5 分钟后重新获取并核对指纹再确认。</li>
+<li>密钥变化先核实是否换机、刷机或地址复用。身份验证失败再检查账号、密码及登录策略。密码加密保存，页面不回显。</li>
+<li>选择目标 PID 做只读环境检查。记录启动标识、Core 限额、内核命名规则、工作目录和可核对的分区空间。检查不会制造 Core 或更改配置。</li>
+</ol>
+<h3>为什么日志里有崩溃，目录里却没有 Core</h3>
+<p>内核规则是相对文件名时，先查崩溃进程当时的工作目录。规则使用绝对路径时检查目录可写性、剩余空间和挂载属性。规则指向接收管道时，向固件维护人员确认接收服务的归档位置。核对目标进程自身的 Core 限额、信号处理和文件是否已经写完。当前登录终端的限额不能代表业务进程。</p>
+<h3>手动、批量与定时采集</h3>
+<ol>
+<li>进入 <strong>采集任务 → SSH 采集</strong>，选定设备。知道文件位置时直接填完整路径，未知时选择智能扫描。只验证一次时不要新建后台计划。</li>
+<li>智能扫描参考内核规则的固定父目录、站点允许目录和 /core。相对规则可用进程名补充工作目录，进程名不承担文件筛选功能。指定目录支持每行一个，最多 8 个。深度 0 只看本层，默认 3 层。</li>
+<li>同一轮的各起始目录与子目录共享遍历预算，最多 16 次路径检查、512 项和 32 个候选，每次归档一份。任务已完成且归档 0 份时，核对已存在、等待稳定、不可用和剩余提示。需要时点 <strong>再次采集</strong> 续扫。</li>
+<li>在 <strong>现场文件</strong> 查找归档结果，核对程序、库和清单，再看解析队列。传输完成与解析成功是两个状态。采集不删除设备原件。</li>
+</ol>
+<ul>
+<li><strong>限速</strong>　默认 256 KiB/s，可选 32～512 KiB/s。Core 上限 256 MiB，程序和库最多 48 项、合计 32 MiB。预估传输过长会延后，先核对原因。</li>
+<li><strong>定时发现</strong>　自动监控可按设备设置目录、进程名、时段和速率。默认 300 秒，最短 60 秒。首次包含已有文件。只在需要时启用。</li>
+<li><strong>核对归档</strong>　查看 manifest.json 中实际收回的文件、缺项和 SHA256SUMS。原始文件留在设备上，历史和中间证据保存在服务器。</li>
+</ul>
+<h3>告警和事件</h3>
+<p>自动监控管理 Core 发现计划。资源、进程和 mleak 后台监控各有开关。暂停时逐项确认。通过采集任务按设备、关键词和日期筛选，结合任务号、时间和事件记录核对原因。任务延后时先检查在途工作、路径、限速和失败退避。</p>
+<p>告警默认站内显示。管理员可在数据目录配置权限为 0600 的 notifications.json，支持 Webhook、企业微信、钉钉、飞书和邮件。只启用获准的渠道。已成功渠道写入回执，正常重试只处理失败渠道。每轮按渠道记账，总计最多尝试 3 轮，前两轮失败分别在约 60、120 秒后重试。收件成功但回执尚未写入时若进程意外中断，仍可能重复通知。不要在工单中粘贴令牌。</p>
+<h2 id="p6">06　自动解析、独立重编与 Web 离线 GDB</h2>
+<h3>三条解析路径</h3>
+<table>
+<thead>
+<tr>
+<th>已具备的输入</th>
+<th>处理方式</th>
+<th>需要核查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core 和外部符号包</td>
+<td>按目标架构选可信 SDK 的 GDB，匹配映射路径和 ELF 加载段</td>
+<td>主程序、重复候选、同版证据。该路径不自动重编外部工程</td>
+</tr>
+<tr>
+<td>完整现场和本地符号</td>
+<td>使用归档中的程序、库及管理员配置的符号目录</td>
+<td>配置是否指向目标固件，是否混入别的版本</td>
+</tr>
+<tr>
+<td>可信、已构建的工程</td>
+<td>在支持的工程布局定位源码包，从独立工作目录生成调试信息，校验后使用</td>
+<td>使用原工具链和构建条件。校验失败保留缺项，不套用不匹配符号</td>
+</tr>
+</tbody>
+</table>
+<p>后台串行分析，单任务上限 15 分钟。分析目录独立，工程只读，关闭网络和 GDB 自动加载。隔离环境不可用时停止。ARM 的 abort 补充展开仅在校验通过、目标为 ARM、终止信号为 6、只有一个 libc 候选并且完整摘要命中时才尝试。摘要由 core_worker.py 的 arm_unwind 固定核对。报告保留原始 GDB 行号，未命中时按常规结果分析。</p>
+<h3>一次完整的调试操作</h3>
+<ol>
+<li>进入现场文件，按设备、日期或关键词定位记录，点“查看分析”。历史列表按每页 25 条查询。</li>
+<li>选解析版本，查看终止信号、线程列表及符号匹配。最新版本失败时可回到上次成功版本。</li>
+<li>打开“离线 GDB 调试”。切换线程和栈帧，从信号处理、abort 或系统函数向外找业务调用者。</li>
+<li>查看源码快照、函数参数和局部变量。变量显示 optimized out 时记录为不可恢复，不按 0 处理。</li>
+<li>在寄存器中选择地址，或用 SP、PC、十六进制地址打开内存。每次读取 16～256 字节，只显示 Core 真正保存的页。</li>
+<li>记录线程号、帧号、地址、模块偏移和当前版本。切换线程核对等待关系，单个等待栈不能证明死锁。</li>
+</ol>
+<h3>诊断摘要、聚类和报告</h3>
+<p>摘要按规则整理信号、故障地址和调用链。先核对事实，再写可能原因和还需要的证据。进入 <strong>现场文件 → 崩溃聚类</strong> 查看相似业务栈，逐例核对固件版本和原始信号。相似栈可能来自共同的异常处理函数，不能直接合并根因。</p>
+<p>按用途选择 PDF 或 HTML 供阅读、TXT 供检索、JSON 供后处理、ZIP 供归档。导出前核对所选现场和解析版本，检查源码、变量、设备信息与路径是否允许分享。缺中文 PDF 依赖时，可用 HTML 在浏览器打印。</p>
+<p><strong>建议记录</strong>　现场号与版本、固件版本、证据等级、信号与地址、线程与栈帧、首个相关业务函数、关键变量、缺失库、待验证项。变量缺失、截断或无法读取均应原样注明。</p>
+<h2 id="p7">07　工作台、BMC 资源和进程监控</h2>
+<p>工作台按设备展示已保存的数据。选定 BMC 后点击“编辑布局”，拖动或前移、后移卡片，设置单列、双列或整行。隐藏卡片可重新添加，保存后按设备留在当前浏览器。默认布局只更新预览，保存后生效。点击卡片进入详情，先核对采样时间和设备。</p>
+<h3>哪些动作会访问 BMC</h3>
+<table>
+<thead>
+<tr>
+<th>动作</th>
+<th>对设备的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>查看历史、编辑布局、切换已归档的栈帧</td>
+<td>使用服务器数据，不发起板端采样</td>
+</tr>
+<tr>
+<td>设备检查、手动采样、重新核验</td>
+<td>主动读取目标。重复请求可能命中缓存</td>
+</tr>
+<tr>
+<td>开启基础或进程监控</td>
+<td>由服务器后台调度，关闭浏览器不会停止。需要在页面明确暂停</td>
+</tr>
+<tr>
+<td>mleak 实时查看与后台任务</td>
+<td>前者按页面状态读取，后者独立运行，须分别核对</td>
+</tr>
+<tr>
+<td>更改实机调试状态</td>
+<td>可能中断业务，需要独立授权、维护窗口和人工确认</td>
+</tr>
+</tbody>
+</table>
+<h3>由轻到重选择模式</h3>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>读取范围</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BMC 基础资源</td>
+<td>CPU、内存、负载和符合条件的本地分区</td>
+<td>判断整机压力，通常从这里开始</td>
+</tr>
+<tr>
+<td>低开销摘要</td>
+<td>最多 512 项进程 stat，不遍历线程</td>
+<td>查看进程树、RSS、进程报告的线程数</td>
+</tr>
+<tr>
+<td>指定进程</td>
+<td>选定 PID 及最多 128 个线程，复核关键进程</td>
+<td>查具体线程、阻塞状态和关联分析</td>
+</tr>
+<tr>
+<td>深度诊断</td>
+<td>进程和线程合计最多 1024 项</td>
+<td>仅隔离测试环境单次确认，不定时运行</td>
+</tr>
+</tbody>
+</table>
+<p><strong>保护逻辑</strong>　基础与进程采样每设备共用 60 秒间隔，进程监控接管基础任务，忙时允许延后。两秒 CPU 增量达到 85%，或可用内存低于 32 MiB 与总量 15% 中较大者时停止本轮。1 分钟负载只供参考。关键进程消失、身份变化或异常状态需先核对业务，确认正常后再手动恢复。解除保护本身不会采样。</p>
+<p><strong>磁盘空间</strong>　从挂载信息筛选本地分区，用 df -k 返回的百分比。跳过网络、重叠和子路径绑定挂载。联合进程样本不会额外查询磁盘。只读根分区显示 100% 时先看挂载属性，不能直接推断可写分区已满。进程 RSS 含共享页，合计不代表物理内存消耗。</p>
+<blockquote>
+<p>只读采集仍会消耗 CPU、SSH 连接和内核资源。没有业务延迟基线时，不宜宣称对所有平台零影响。</p>
+</blockquote>
+<h3>分区和历史趋势</h3>
+<p>在 <strong>BMC 资源 → 手动采样一次</strong> 读取本地分区，选择挂载点查看趋势。对照设备 df 时，须比较同一时间、同一挂载点和同一单位。df -h 的容量经过舍入，优先比较 df -k 返回的 Use% 列。网络挂载、重复绑定和联合采样造成的缺项应显示为缺测，不能按 0 处理。</p>
+<p>曲线按样本等距展示。断点附近查看实际时间戳，不用线段斜率推算每分钟增量。告警和事件可能是全局记录，判断前核对设备来源。</p>
+<h3>看懂状态和曲线</h3>
+<p>设备检查结果超过 5 分钟时可能回到“待检查”。资源采样更新单独显示。先核对时间，避免把旧样本当成实时状态。不同时间范围内留意样本数、缺口和采样间隔。资源页面自动刷新时应保留当前焦点。CPU 使用率需要差分样本，首次出现横线不等于 0%。</p>
+<p>在进程树中先确认名称、PID 和启动身份，再展开指定进程的线程。持续阻塞要对照多次状态、业务时延和日志。遇到保护提示先停止增加采样，检查关键进程是否重启以及可用内存，不以一次负载值判定 CPU 忙碌。进程监控保护和 Core 被动采集使用不同规则。</p>
+<h2 id="p8">08　mleak 内存诊断与分配归因</h2>
+<h3>如何选择数据源</h3>
+<ul>
+<li><strong>已有服务</strong>　在内存泄漏页选择设备及目标进程的服务或已核验会话，点击实时查看。普通统计缓存 15 秒，趋势缓存 60 秒，失败后等待 60 秒。端口按站点和实际服务配置。</li>
+<li><strong>已有历史</strong>　导入 history 文件、历史 API 的 JSON 或含 epoch 等必要字段的统计 JSONL。历史曲线适合看时间趋势，无法反推出每一块的分配者。</li>
+<li><strong>已有分配明细</strong>　进入分配分析导入 blocks JSON。当前批量导入一次 1～30 份，每份最多 48 MiB、65,536 条，仍需满足块记录格式校验。截断样本只代表可见部分。</li>
+<li><strong>需要新明细</strong>　确认服务身份和采集能力，再人工采集一次。常规趋势查询不取明细。完整快照与旧版明细的能力不同，先查版本提示。</li>
+</ul>
+<h3>从上涨曲线定位到函数和线程</h3>
+<ol>
+<li>在相同设备、进程、PID 和运行会话下选择较早的 A 与较晚的 B。单份快照可看当前分布，要计算增长需两份不同快照。</li>
+<li>用 B 减 A，先分别看未释放字节、块数和 RSS。再按函数、库、线程名、TID、地址过滤，区分原始分配点与最近重分配点。</li>
+<li>在“函数趋势”检查多轮变化，在“存活分析”区分短时块和长时间保留块。未确认同一运行实例时，不跨进程重启拼接。</li>
+<li>用“泄漏评分”排优先级。核对未跟踪分配、截断、缓存预热、队列上限和业务量。评分不能单独证明泄漏。</li>
+<li>“历史快照”保存可复查的证据，可生成离线报告。“监控配置”按进程启停后台任务，完整快照最短间隔可设 5～60 分钟。后台泄漏任务在网页服务重启后保持关闭，需重新核对。</li>
+</ol>
+<h3>IPMIMain 真实历史示例</h3>
+<p>10 份明细中，libipminmsupport.so 的 PowerCurvePriodicalSampling+0x6d0c 可见记录从 5 块增加到 80 块，每块 12 B，共增加 900 B，归属 NMQueryTask，TID 13556。起止快照均截断，900 B 仅代表此过滤条件下的变化。应继续核对业务历史队列是否达到上限、旧对象能否释放。</p>
+<h3>批量导入中途失败</h3>
+<p>查看“已读取、失败、未处理”三组文件。已读取项会刷新到列表，可直接选取。修复错误文件后只补传失败和未处理项。仅有历史统计不能替代带会话标识的分配快照。旧快照没有会话号时，函数增长可能无法计算。</p>
+<h2 id="p9">09　通用工具链、产物与实机调试边界</h2>
+<h3>先分清各类文件</h3>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>放在哪里</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core 包</td>
+<td>现场文件</td>
+<td>保存进程退出时的线程、寄存器、内存和映射</td>
+</tr>
+<tr>
+<td>完整采集包</td>
+<td>现场文件</td>
+<td>一份 Core 及采集到的程序、库和清单，仍须核对缺项</td>
+</tr>
+<tr>
+<td>源码包</td>
+<td>符号表管理或解析向导</td>
+<td>展示源文件，不能单独提供符号和地址映射</td>
+</tr>
+<tr>
+<td>rootfs_symbol.tgz</td>
+<td>上传现场的独立符号栏</td>
+<td>提供与现场对应的程序、库和调试信息</td>
+</tr>
+<tr>
+<td>交叉编译 SDK</td>
+<td>工具链管理或服务器可信目录</td>
+<td>提供 GCC、头文件、链接库和可能附带的 GDB</td>
+</tr>
+</tbody>
+</table>
+<p><strong>编译 mleak</strong> 需要可用的目标 GCC、sysroot、ar、nm、readelf 和四份工具源码。<strong>解析 Core</strong> 需要能读目标架构的调试器及对应二进制文件。只有编译器的 SDK 可能不含 GDB。两项工作均可脱离具体机型名称。</p>
+<h3>工具链管理操作</h3>
+<ol>
+<li>扫描管理员配置的可信 SDK 目录，或手动新增完整 GCC 路径。按内容指纹合并相同副本，可编辑名称和首选路径。</li>
+<li>上传 tar、tar.gz、tgz、tar.xz 或 tar.bz2 工具链包，最大 1 GiB。保留 bin 和 sysroot 布局。文件先进入隔离区，管理员独立核实来源和摘要后按 TOOLCHAINS.md 批准，再扫描。</li>
+<li>配好 mleak.c、mleak_web.c、mleak.h、mleak_internal.h 所在目录。选择工具链点击“编译 mleak”，检查目标架构、ABI、依赖版本、源码指纹和产物摘要。</li>
+<li>产物包含动态库、普通静态库、wrap 静态库、头文件和校验清单。可查看详情、复核及下载。10U16 与 G4DEL 星驰的已测 SDK 内容一致，登记为一套工具链、两个来源。</li>
+<li>移除登记保留 SDK 文件和历史产物。构建版本先移入回收站，可恢复且不释放空间。彻底删除另行人工确认，仍需检查引用保护。无自动清理策略。</li>
+</ol>
+<h3>管理员核准 SDK</h3>
+<p>工具链上传后先留在隔离区。管理员从可信渠道独立取得 SHA256，与网页显示值核对。按发行包 TOOLCHAINS.md，在运行目录、相同服务账号和数据目录环境下执行 <code>python3 -BS sdk_import.py "${SDK_SHA256:?}"</code>，其中 SDK_SHA256 是独立核实的摘要。成功后重新扫描，核对目标架构和编译器，再回到向导刷新工具链。未通过核验时不要执行包内程序。</p>
+<h3>进程管理与实机调试</h3>
+<p>选择设备，刷新进程列表，用名称、PID 或路径搜索。核对当前选中实例、父子关系、启动线索、依赖、架构和最近识别时间。搜索、切换筛选条件及刷新后，仍须核对所选进程身份。进程已退出或 PID 被复用时停止操作。</p>
+<ul>
+<li><strong>只读识别</strong>　核对服务统计中的名称、PID 与实际端口。历史文件和旧会话只能提供线索。拒绝连接时检查服务是否仍在运行，避免反复请求。页面看到进程不能证明 mleak 已启用。</li>
+<li><strong>受控服务</strong>　进程资料用于记录启动和依赖信息。设备控制需另有受支持的服务管理能力及授权。出现“未登记、未安装、状态未知”时，保留审计，先由设备管理员确认原始配置与恢复条件。</li>
+<li><strong>维护确认</strong>　启用、重启和恢复都可能中断业务。核对受影响实例与共享依赖，限定维护窗口。页面列出的直接目标可能不含间接调用。看不到独立恢复依据时停止。</li>
+<li><strong>结果核验</strong>　核对原 PID、新 PID 和启动时间，再核对模式、端口、统计时间和业务健康。恢复后验证原服务功能。请求超时或结果不确定时，先只读核验，避免重复操作。</li>
+</ul>
+<p>通用列表与兼容性初筛不保证所有 C 进程均能启用调试。实机适配取决于固件、库、启动机制和服务边界。历史演练入口已退役。</p>
+<h2 id="p10">10　安装、配置、升级与恢复</h2>
+<h3>Linux 原生部署</h3>
+<p>安装器适配下面三种系统。20.04 已完成原生部署，22.04 与 24.04 的证据限于隔离用户空间，详见第 11 节。</p>
+<p>使用普通用户，在 Ubuntu 20.04、22.04 或 24.04 的 amd64 服务器解压发行包，进入 bmc-dashboard 目录。仅在受控内网开放，无登录认证。请先通过可信渠道核对压缩包 SHA256。安装使用系统 Python 3.8、3.10 或 3.12 和随包 wheels，无需 pip 联网。系统预装 python3、bash、dash、mawk、coreutils、openssl、openssh-client、iproute2、systemd、dbus-user-session。需有可用的 systemd 用户会话。退出后常驻需管理员配置 linger。以下 IP、端口用服务器实际值替换。</p>
+<pre><code>./dashboard verify
+./dashboard check
+./dashboard install IP PORT
+./dashboard status
+</code></pre>
+<p>从 HTTPS 打开服务器地址和端口，核对证书指纹。首次打开不添加设备即可用离线分析。解析另需 bubblewrap、python3-pyelftools、可用的用户命名空间和与目标架构匹配的 GDB。若系统限制命名空间，请向管理员申请受控运行环境，勿关闭全局安全限制。中文 PDF 需 python3-gi、python3-gi-cairo、python3-cairo、gir1.2-pango-1.0 和中文字体，缺少时可下载 HTML 打印。</p>
+<h3>常用管理命令</h3>
+<p>在 Web 发行目录执行 <code>./dashboard status</code> 或 <code>./dashboard logs</code> 查看状态和日志。网页重启使用 <code>./dashboard restart</code>，会中断页面连接，应先核对在途任务和计划。维护人员在已校验的源码目录执行 <code>./dashboard pack</code> 生成离线发行包，另行记录包摘要。不要将运行数据目录混入发行包。</p>
+<h3>站点配置</h3>
+<p>默认目录为 <code>~/.local/share/bmc-dashboard</code>，可用 BMC_DATA 指定。离线安装包不含原站点数据。迁移前暂停计划并核对在途任务，做一致性备份，保留原目录和上一版服务配置。</p>
+<table>
+<thead>
+<tr>
+<th>文件或目录</th>
+<th>迁移核对要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>inventory.db、配套密钥、known_hosts</td>
+<td>使用一致的数据库备份，保留文件权限。设备密码解密依赖原密钥</td>
+</tr>
+<tr>
+<td>platform.json</td>
+<td>调整网段、默认账号、采集根目录、附加文件、关键进程、端口和 SDK 路径</td>
+</tr>
+<tr>
+<td>core-analysis.json</td>
+<td>配置 project、symbols、gdb 和设备例外。设备命中后使用完整配置，不继承全局路径</td>
+</tr>
+<tr>
+<td>gcc-inventory.json、SDK 和 mleak 源码</td>
+<td>目标机复核路径和指纹。工程扫描仅用于发现 SDK</td>
+</tr>
+<tr>
+<td>现场原件、analyses、mleak-builds、快照与审计</td>
+<td>保留目录关系，迁移后抽查旧现场、历史版本和下载</td>
+</tr>
+<tr>
+<td>证书、通知及其他站点配置</td>
+<td>地址改变时重新核对证书。默认站内提醒，外发渠道需另行授权</td>
+</tr>
+</tbody>
+</table>
+<p><strong>验收顺序</strong>　检查用户服务、HTTPS、设备和历史数量、旧记录读取、工具链清单，再用隔离样本做离线回放。最后由管理员明确决定是否恢复计划。无登录部署必须限制管理网访问，数据库、解密密钥和原始 Core 不随手册分发。</p>
+<p>管理员将允许访问的网段、采集目录、关键进程和 SDK 路径写入 platform.json，按本机实际情况设置。变更前留存原件，安排维护窗口重启网页服务。站点地址只写入部署配置。系统设置支持深色、浅色或跟随系统。</p>
+<h3>升级和备份</h3>
+<p>停止提交新操作，确认没有采集、监控、传输、构建和调试任务。使用同一账户、原 IP 及端口，在新版发行包内执行下列命令。预留当前业务数据大小加运行目录和数据库副本的空间。</p>
+<pre><code>./dashboard upgrade IP PORT
+</code></pre>
+<p>升级先安装独立版本并自测，随后短暂停止网页，将数据库、设备密钥、TLS、配置、历史现场、内部工具链和分析文件备份到 ~/.local/share/bmc-backups/时间目录。校验摘要并使用私有副本预演数据库迁移。启动时自动补齐表和默认配置，已有配置沿用。健康检查失败时尝试恢复原服务单元，数据库不自动覆盖。请核对状态和历史数据。程序发行包、外部工程、外置 SDK 和浏览器偏好请另行保存。备份目录含敏感数据，权限 0700，未额外加密，仅限管理员，异机保存应使用加密存储。摘要仅检查完整性。仅恢复自己信任的备份。</p>
+<pre><code>./dashboard stop
+./dashboard backup /绝对路径/新备份目录
+./dashboard start
+./dashboard verify-backup /绝对路径/新备份目录
+./dashboard restore /绝对路径/新备份目录 /绝对路径/新演练目录
+</code></pre>
+<p><strong>先分清两种备份。</strong> 手工备份使用自选的新目录，升级备份自动生成时间目录。两者均使用同一份数据快照与清单校验逻辑，升级目录还可能包含旧服务单元及迁移预演副本。核验或恢复时传入包含 manifest.json 和 data 的备份根目录，不要传 data 子目录。服务单元、外置工程与 SDK 须单独核对。</p>
+<p><strong>演练</strong>　使用上面带两个路径的 restore 命令，目标为不存在的新目录。该操作不启动服务，也不替换线上数据。若备份失败，应核对原服务状态，停止后续恢复步骤。</p>
+<p><strong>正式恢复</strong>　仅在获准维护窗口内由服务管理员执行。以下命令分步执行，任一步失败立即停止。正式恢复沿用备份记录的原绝对数据路径，下面示例仅适用于默认目录。</p>
+<ol>
+<li>确认备份校验与演练通过，记录当前地址、端口、发布目录、运行账号和原计划。核对备份中的任务是否允许恢复，保留原 systemd 用户服务单元和匹配发行包。</li>
+<li>停止网页服务。把当前数据目录整体改名留存，使原路径不存在。禁止覆盖已有目录。若是独立挂载点，交由管理员制定迁移方案。</li>
+<li>用单个备份路径恢复到默认位置。确认恢复结果后才执行安装，使用原内网地址和端口。跨机迁移时另核对服务账号、路径、证书和外部依赖。</li>
+</ol>
+<pre><code class="bash"># 在同一终端分步执行，先将 BACKUP、LAN_IP、PORT 设为经核实的实际值
+./dashboard verify-backup &quot;${BACKUP:?}&quot;
+./dashboard stop
+DATA=&quot;$HOME/.local/share/bmc-dashboard&quot;
+OLD=&quot;$DATA.before-restore-$(date +%Y%m%d-%H%M%S)&quot;
+test ! -e &quot;$OLD&quot; &amp;&amp; test ! -L &quot;$OLD&quot; &amp;&amp; mv -T -- &quot;$DATA&quot; &quot;$OLD&quot;
+./dashboard restore &quot;$BACKUP&quot;
+./dashboard install &quot;${LAN_IP:?}&quot; &quot;${PORT:?}&quot;
+./dashboard status
+</code></pre>
+
+<p>若恢复或启动失败，保留失败目录、旧目录和日志，停止新增任务。先确认当前服务单元实际指向的运行目录，再由管理员选择回退方案。不要在旧目录移走后直接启动原服务。</p>
+<p><strong>恢复验收</strong>　先核对备份时间、目录权限、证书、历史数量和原有计划状态，再抽查旧现场、解析版本和报告下载。不要同时运行两套指向同一设备的监控计划。恢复前记录暂停项，避免把维护窗口中的关闭状态误当成日常配置。</p>
+<h2 id="p11">11　验证结果与适用范围</h2>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>已验证</th>
+<th>仍需注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>电脑端</td>
+<td>工作台、设备、采集、分析、资源和设置等页面经过分阶段检查。趋势与按钮在 1024、1152、1366、1440 像素宽度验证</td>
+<td>不含移动端验收</td>
+</tr>
+<tr>
+<td>服务器</td>
+<td>Ubuntu 20.04 原生部署。22.04、24.04 隔离用户空间完成离线依赖、自测及 HTTPS 检查</td>
+<td>后两者仍需完整 systemd、重启和长期运行验证</td>
+</tr>
+<tr>
+<td>现场</td>
+<td>真实 ARM32、模拟 AArch64 与本机 x86_64 样本，真实外部双包案例见第 03 节</td>
+<td>模拟环境不能替代各架构实板验收</td>
+</tr>
+<tr>
+<td>最新网页升级</td>
+<td>34 张原表迁移预演与记录数核对通过，原有计划恢复</td>
+<td>记录数相同不能替代逐文件恢复演练</td>
+</tr>
+<tr>
+<td>单进程回归</td>
+<td>215 项通过，无跳过。独立复测亦通过。换序 39 项通过</td>
+<td>依赖本地夹具，不能等同于全平台实机验证</td>
+</tr>
+</tbody>
+</table>
+<p>旧测试将多个模块绑定到同一数据库。修复后每个测试模块独立创建临时服务、密钥、任务管理器和数据库。五项计数或队列失败已消除，测试辅助文件随离线包分发。此次测试改动未重新部署。工程缺少有效 Git HEAD，标准基线检查未通过，使用改前副本和文件摘要辅助核对。</p>
+<h3>交付前检查单</h3>
+<ul>
+<li>保存发行包、SHA256 清单、运行版本、配置备份与旧服务单元。确认备份可读取。</li>
+<li>用匿名或获准的本地样本验证导入、解析、切换线程与栈帧、导出和历史回看。确认没有新增设备任务。</li>
+<li>逐项核对计划、通知、磁盘余量和恢复步骤。真实外发与实板维护须另行授权。</li>
+<li>当前范围不包含 AI 智能分析、禅道自动联动、任意进程无条件调试或所有平台的长期稳定性证明。</li>
+</ul>
+<h2 id="p12">12　常见故障与维护入口</h2>
+<table>
+<thead>
+<tr>
+<th>页面现象</th>
+<th>先检查</th>
+<th>处理原则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主机密钥未登记或变化</td>
+<td>设备地址、可信指纹</td>
+<td>核实设备身份再确认，不跳过校验</td>
+</tr>
+<tr>
+<td>认证失败、返回格式不兼容</td>
+<td>登录账号、登录输出、精简系统命令能力</td>
+<td>分开排查登录和数据解析，保留原错误</td>
+</tr>
+<tr>
+<td>发现日志但没有 Core</td>
+<td>目标 PID 限额、信号处理、工作目录、管道</td>
+<td>只读检查，不擅自修改全局配置</td>
+</tr>
+<tr>
+<td>手动任务延后</td>
+<td>在途任务、传输预算、路径和退避状态</td>
+<td>等业务稳定再手动提交，避免重复请求</td>
+</tr>
+<tr>
+<td>有函数没有行号</td>
+<td>DWARF、固件版本、符号文件路径</td>
+<td>补同版调试文件，换包后重新解析</td>
+</tr>
+<tr>
+<td>有行号没有源代码</td>
+<td>是否存有原始源码或归档片段</td>
+<td>仍可查变量、寄存器、栈和内存</td>
+</tr>
+<tr>
+<td>无法加载调试器</td>
+<td>架构、SDK 配套 GDB、依赖、隔离条件</td>
+<td>复核可信路径与摘要，不降低隔离要求</td>
+</tr>
+<tr>
+<td>mleak 拒绝连接</td>
+<td>目标服务、进程会话、接口绑定、端口</td>
+<td>优先重新核验，不能凭编译成功判断服务已启动</td>
+</tr>
+<tr>
+<td>A/B 无差异或增长异常</td>
+<td>是否选择同一份，是否跨会话或被截断</td>
+<td>看多轮趋势和实际覆盖率</td>
+</tr>
+<tr>
+<td>回收后空间没变</td>
+<td>回收站、历史引用、原件保留</td>
+<td>先核对版本和引用，永久删除必须人工确认</td>
+</tr>
+</tbody>
+</table>
+<h3>命令行离线复查</h3>
+<p>有原采集工具的解包现场目录时，可在 tools/bmc_coredump 下独立复查。以下参数用实际路径替换，普通单个裸 Core 应优先使用第 02 节的解析向导。</p>
+<pre><code class="bash">./bmc_coredump analyze /path/to/CoreDump_xxx --project /path/to/workspace --gdb /path/to/gdb-multiarch
+</code></pre>
+
+<p>先核对原件摘要，确保输出目录可用。保持同一现场的多次报告分开保存。命令行结果不能自动视为网页中已登记的解析版本。</p>
+<h3>代码地图</h3>
+<p>以 <code>tools/bmc_coredump/</code> 为起点。后续维护时以运行版本及站点配置为准。</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bmc_coredump、symbols.py、rebuild.py、spx.py</td>
+<td>命令行、符号匹配、隔离重编、工程包定位</td>
+</tr>
+<tr>
+<td>web/server.py、engine.py、collector.py、readiness.py</td>
+<td>Web 服务、采集调度、SSH、环境检查</td>
+</tr>
+<tr>
+<td>web/transfers.py、paired_symbols.py、core_analysis.py、core_worker.py、offline_gdb.py</td>
+<td>上传、符号配对、后台分析与 GDB</td>
+</tr>
+<tr>
+<td>web/workbench.py、processes.py、diskspace.py</td>
+<td>工作台、采样保护、磁盘趋势</td>
+</tr>
+<tr>
+<td>web/memory.py、allocations.py、leakwatch.py、insights.py、leakarchive.py</td>
+<td>实时数据、归因、趋势、评分、归档</td>
+</tr>
+<tr>
+<td>web/toolchain_profiles.py、sdk_import.py、toolchains_generic.py、realdebug*.py</td>
+<td>SDK、独立构建与受控实机适配</td>
+</tr>
+<tr>
+<td>web/static、deploy.py、dashboard、delivery.py</td>
+<td>界面、安装、通知。mleak 源码在同级 tools/mleak</td>
+</tr>
+</tbody>
+</table>
+<h3>本版依据与复核范围</h3>
+<p>主要依据为发行包内 OPERATIONS.md、TOOLCHAINS.md、实际页面和服务端实现，以及 12 月 29 日跨平台验收、12 月 30 日桌面八项修复和单进程回归记录。历史案例只说明当时的样本结果，不表示设备当前状态。</p>
+<p>本版使用当前部署的桌面网页，现场编号与数据只反映截图时的记录。CodeBuddy 使用 GLM-5.4 审阅脱敏正文并抽查 14 张截图。编写者对照界面与实现修订，未重新上板或执行正式恢复。</p></div></main><dialog><button>关闭大图 · Esc</button><img alt="操作图放大"></dialog><script src="/help/reader.js"></script></body></html>

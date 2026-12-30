@@ -1,0 +1,3 @@
+#!/bin/sh
+# Executed by OpenSSH only after host-key validation.
+printf '%s\n' "$BMC_SSH_PASSWORD"
